@@ -252,7 +252,7 @@ async function fetchClientes(){
     dias:r.dias||[], observacoes:r.observacoes||'',
     logoUrl:r.logo_url||'', status:r.status||'ativo',
     instagram:r.instagram||'', valorMensal:r.valor_mensal||0,
-    diaCobranca:r.dia_cobranca||0, criadoEm:r.criado_em||'', ...v59X(r)
+    diaCobranca:r.dia_cobranca||0, artesMes:r.artes_mes||0, criadoEm:r.criado_em||'', ...v59X(r)
   }));
 }
 async function fetchEntregas(){
@@ -943,7 +943,7 @@ async function dbInsert(p,logoFile,x){
     status:p.status, instagram:p.instagram||'',
     valor_mensal:p.valorMensal||0, dia_cobranca:p.diaCobranca||0
   };
-  const ext={cor:p.cor||'',icone:p.icone||'',capa_url:capaUrl,logo_escuro_url:logoDarkUrl};
+  const ext={cor:p.cor||'',icone:p.icone||'',capa_url:capaUrl,logo_escuro_url:logoDarkUrl,artes_mes:p.artesMes||0};
   let res=await sb.from('clientes').insert({...base,...ext}).select().single();
   let local=false;
   if(res.error && v59Missing(res.error)){ res=await sb.from('clientes').insert(base).select().single(); local=true; }
@@ -965,7 +965,7 @@ async function dbUpdate(id,p,logoFile,x){
     logo_url:logoUrl, status:p.status, instagram:p.instagram||'',
     valor_mensal:p.valorMensal||0, dia_cobranca:p.diaCobranca||0
   };
-  const ext={cor:p.cor||'',icone:p.icone||'',capa_url:capaUrl,logo_escuro_url:logoDarkUrl};
+  const ext={cor:p.cor||'',icone:p.icone||'',capa_url:capaUrl,logo_escuro_url:logoDarkUrl,artes_mes:p.artesMes||0};
   let res=await sb.from('clientes').update({...base,...ext}).eq('id',id);
   if(res.error && v59Missing(res.error)){
     res=await sb.from('clientes').update(base).eq('id',id);
@@ -982,7 +982,7 @@ function rowToClient(r){
     telefone:r.telefone||'',qtdMidias:r.qtd_midias||0,dias:r.dias||[],
     observacoes:r.observacoes||'',logoUrl:r.logo_url||'',
     status:r.status||'ativo',instagram:r.instagram||'',
-    valorMensal:r.valor_mensal||0,diaCobranca:r.dia_cobranca||0,criadoEm:r.criado_em||'', ...v59X(r)};
+    valorMensal:r.valor_mensal||0,diaCobranca:r.dia_cobranca||0,artesMes:r.artes_mes||0,criadoEm:r.criado_em||'', ...v59X(r)};
 }
 
 /* ── LOGO & IMAGE UPLOAD (com compressão WebP inteligente V109) ── */
@@ -1803,6 +1803,7 @@ function openModal(id=null){
     document.getElementById('f-status').value=c.status||'ativo';
     document.getElementById('f-valor').value=c.valorMensal||'';
     document.getElementById('f-cobranca').value=c.diaCobranca||'';
+    document.getElementById('f-artes').value=c.artesMes||'';
     document.getElementById('f-insta').value=c.instagram||'';
     document.querySelectorAll('.day-tog').forEach(b=>{if(c.dias.includes(parseInt(b.dataset.d))) b.classList.add('on');});
     if(c.logoUrl){
@@ -1811,7 +1812,7 @@ function openModal(id=null){
     }
   } else {
     document.getElementById('modal-title').textContent='Novo cliente';
-    ['f-empresa','f-resp','f-tel','f-mid','f-obs','f-valor','f-insta','f-cobranca'].forEach(i=>document.getElementById(i).value='');
+    ['f-empresa','f-resp','f-tel','f-mid','f-obs','f-valor','f-insta','f-cobranca','f-artes'].forEach(i=>document.getElementById(i).value='');
     document.getElementById('f-status').value='ativo';
   }
   document.getElementById('modal-bg').classList.add('open');
@@ -1830,6 +1831,7 @@ async function saveCliente(){
   const status=document.getElementById('f-status').value;
   const valorMensal=parseFloat(document.getElementById('f-valor').value)||0;
   const diaCobranca=parseInt(document.getElementById('f-cobranca').value)||0;
+  const artesMes=parseInt(document.getElementById('f-artes').value)||0;
   let instagram=document.getElementById('f-insta').value.trim();
   if(instagram && !/^https?:\/\//i.test(instagram)) instagram='https://instagram.com/'+instagram.replace(/^@/,'');
   const dias=[]; document.querySelectorAll('.day-tog.on').forEach(b=>dias.push(parseInt(b.dataset.d))); dias.sort((a,b)=>a-b);
@@ -1839,7 +1841,7 @@ async function saveCliente(){
   const btn=document.querySelector('#modal-box .btn-primary');
   if(btn){btn.disabled=true;btn.innerHTML='<i class="ti ti-loader-2"></i> Salvando...';}
   try{
-    const p={empresa,responsavel,telefone,qtdMidias,observacoes,status,valorMensal,instagram,diaCobranca,logoUrl:pendingLogoUrl,dias,cor:apCor,icone:apIcone,capaUrl:'',logoDarkUrl:''};
+    const p={empresa,responsavel,telefone,qtdMidias,observacoes,status,valorMensal,instagram,diaCobranca,artesMes,logoUrl:pendingLogoUrl,dias,cor:apCor,icone:apIcone,capaUrl:'',logoDarkUrl:''};
     const xf={};
     if(editId!==null){
       await dbUpdate(editId,p,pendingLogoFile,xf);

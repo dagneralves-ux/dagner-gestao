@@ -1,3 +1,8 @@
+V111b — Kanban: o card desliza suave até a coluna nova ao soltar e assenta ao cancelar o arrasto.
+V111 — Animações: menu em pílula deslizante, troca de aba com deslize, modais com saída animada e arrastar para fechar (celular), cards em cascata, "Desfazer" ao excluir cliente/tarefa, números do painel/financeiro rolando, estados vazios animados e esqueleto ao sincronizar. Nenhuma função ou cor foi alterada. Arquivos novos: css/v111.css e js/v111.js.
+
+V110b — Novo campo "Artes por mês" na ficha do cliente (coluna artes_mes). Rode Supabase_artes_mes.sql uma vez. O RelatPost lê esse campo automaticamente.
+
 V110 | FASE 3 — ARQUITETURA MODULAR, PERFORMANCE, LINK CURTO + TRAVA DE 24H E RECORRÊNCIAS INTELIGENTES (visual 100% preservado)
 - Arquitetura Modular (sem build): index.html enxugado de 9.869 linhas (~731 KB) para ~1.230 linhas (~78 KB) de HTML limpo, com estilos organizados em css/ (base.css, modules.css, theme-dark-gold.css, v100.css, v102.css, v109.css) e scripts organizados em js/ (core.js, ui-atalhos.js, kanban-briefing.js, financeiro-despesas.js, aprovacao-avisos.js, sync-produtividade.js, v100.js, v109.js), mantendo exatamente a mesma cascata visual e compatibilidade direta com Netlify/GitHub.
 - Limpeza de Código Morto (-58 KB): removidos o espelho inativo de tema claro (#v59-light-mirror) e as classes antigas do recibo azul substituído.

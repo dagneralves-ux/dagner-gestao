@@ -1,5 +1,5 @@
 /* Service worker — DS Gestão V110 (Arquitetura Modular). Dados ficam no Supabase (nunca em cache aqui). */
-const VERSION = 'ds-v110-20261118';
+const VERSION = 'ds-v111b-20261124';
 const CORE = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const CORE = [
   'css/v100.css',
   'css/v102.css',
   'css/v109.css',
+  'css/v111.css',
   'js/core.js',
   'js/ui-atalhos.js',
   'js/kanban-briefing.js',
@@ -18,6 +19,7 @@ const CORE = [
   'js/sync-produtividade.js',
   'js/v100.js',
   'js/v109.js',
+  'js/v111.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/logo.png',

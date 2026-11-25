@@ -1,0 +1,41 @@
+/* DS GESTÃO V111 — animações e transições (visual e funções preservados) */
+nav.tabs.v111 .tab{position:relative;z-index:1}
+nav.tabs.v111 .tab.active{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+@media(min-width:1100px){nav.tabs.v111{position:relative}}
+#v111-ink{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;will-change:transform,width,height;
+  transition:transform .42s cubic-bezier(.34,1.3,.5,1),width .42s cubic-bezier(.34,1.3,.5,1),height .3s ease,opacity .2s}
+#v111-ink.on{opacity:1}
+#v111-ink.nt{transition:none}
+nav.tabs.v111 .tab.active i{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+nav.tabs.v111 .tab.active i{transform:scale(1.12)}
+
+/* toasts com desfazer */
+.toast.v111-t{position:relative;overflow:hidden;padding-right:12px}
+.toast .v111-undo{margin-left:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font:600 12px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:8px;cursor:pointer}
+.toast .v111-undo:hover{background:rgba(255,255,255,.16)}
+.toast .v111-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.45;transform-origin:left;animation:v111bar var(--d,6s) linear forwards}
+@keyframes v111bar{to{transform:scaleX(0)}}
+
+/* modais: ghost de saída */
+.v111-ghost{pointer-events:none !important;z-index:9000 !important}
+.modal-box{touch-action:pan-y}
+
+/* estados vazios vivos */
+.es,.empty-state{animation:v111fade .5s ease both}
+.es .es-ic{animation:v111float 3.6s ease-in-out infinite;position:relative}
+.es .es-ic::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid currentColor;opacity:.18;animation:v111ring 3.6s ease-in-out infinite}
+@keyframes v111float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes v111ring{0%,100%{transform:scale(.92);opacity:.22}50%{transform:scale(1.08);opacity:.06}}
+@keyframes v111fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* esqueleto de sincronização */
+.v111-loading .kpi strong,.v111-loading .cb-card-val{color:transparent !important;position:relative;display:inline-block;min-width:44px;border-radius:6px;
+  background:linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 75%);background-size:200% 100%;animation:v111sh 1.2s linear infinite}
+.v111-sk{height:150px;border-radius:14px;border:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(90deg,rgba(255,255,255,.03) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.03) 75%);background-size:200% 100%;animation:v111sh 1.2s linear infinite}
+@keyframes v111sh{to{background-position:-200% 0}}
+
+@media(prefers-reduced-motion:reduce){
+  #v111-ink{transition:none}
+  .es,.empty-state,.es .es-ic,.es .es-ic::after,.v111-sk{animation:none !important}
+}
