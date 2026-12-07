@@ -1,9 +1,9 @@
-/* Service worker — DS Gestão V114 (Cache e relatório de clientes). Dados ficam no Supabase (nunca em cache aqui). */
-const VERSION = 'ds-v114-20261206';
+/* Service worker — DS Gestão V115 (Ícone instalado no celular). Dados ficam no Supabase (nunca em cache aqui). */
+const VERSION = 'ds-v115-20261207';
 const CORE = [
   './',
   'index.html',
-  'manifest.json',
+  'manifest.json?v=115',
   'css/base.css',
   'css/modules.css',
   'css/theme-dark-gold.css',
@@ -27,7 +27,7 @@ const CORE = [
   'icons/favicon-32.png',
   'icons/favicon-64.png',
   'icons/apple-touch-icon.png',
-  'icons/maskable-512.png'
+  'icons/maskable-mobile-512.png'
 ];
 
 /* Bibliotecas e fontes locais (inclui woff2 dos ícones Tabler para funcionamento 100% offline) */

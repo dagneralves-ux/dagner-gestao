@@ -1,3 +1,7 @@
+DS-Gestao-V115
+
+Ajustada a margem da arte no ícone adaptável do celular.
+
 V114 | Cache próprio e logo no relatório geral de clientes
 
 V113 | NOVA LOGO DAGNER GESTÃO EM TODO O SISTEMA
