@@ -107,10 +107,11 @@
     var refTxt=extTot>0&&baseVal>0?'da mensalidade + serviços avulsos de '+mes+val:(extTot>0?'dos serviços avulsos de '+mes+val:'da mensalidade de '+mes+val);
     var refNom=extTot>0&&baseVal>0?'a mensalidade + serviços avulsos de '+mes+val:(extTot>0?'os serviços avulsos de '+mes+val:'a mensalidade de '+mes+val);
     var diaTxt=c.diaCobranca>0?(' no dia '+c.diaCobranca):'';
-    var msg='Olá'+(nome?', '+nome:'')+'! Tudo bem? Aqui é o Dagner, da Dagner Design.\n\n';
-    if(status==='atrasado') msg+='Passando para lembrar '+refTxt+(diaTxt?', com vencimento'+diaTxt+',':'')+' que ainda consta em aberto. Consegue me confirmar o pagamento?\n\n';
-    else if(status==='hoje') msg+='Só um lembrete: '+refNom+' vence hoje.\n\n';
-    else msg+='Um aviso antecipado: '+refNom+(diaTxt?' vence'+diaTxt+'.':' está disponível para fechamento.')+'\n\n';
+    var msg='Olá'+(nome?', '+nome:'')+'! Tudo bem? 😊\n\n';
+    msg+='Este é um lembrete automático do sistema da Dagner Design sobre '+refNom;
+    if(status==='atrasado') msg+=(diaTxt?', com vencimento'+diaTxt:'')+'. Se o pagamento já foi feito, pode desconsiderar esta mensagem. Quando puder, me confirma por aqui?\n\n';
+    else if(status==='hoje') msg+=' com vencimento hoje. Se já realizou o pagamento, pode desconsiderar esta mensagem. Quando puder, me confirma por aqui?\n\n';
+    else msg+=(diaTxt?' com vencimento'+diaTxt:'')+'. Se precisar de algo, estou à disposição!\n\n';
     if(extras.length){
       msg+='📋 *Detalhamento:*\n';
       if(baseVal>0) msg+='• Mensalidade: '+money(baseVal)+'\n';
@@ -577,7 +578,7 @@
 (function(){
   var img=document.getElementById('brand-logo-img'); if(!img) return;
   try{ if(localStorage.getItem('ds_brand_logo_url')) return; }catch(e){}
-  var s='icons/logo.png?v=105'; if(img.getAttribute('src')!==s) img.setAttribute('src',s);
+  var s='icons/logo.png?v=113'; if(img.getAttribute('src')!==s) img.setAttribute('src',s);
 })();
 
 /* v72 — edição em massa das demandas + padrão único de status */

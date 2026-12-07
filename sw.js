@@ -1,5 +1,5 @@
-/* Service worker — DS Gestão V110 (Arquitetura Modular). Dados ficam no Supabase (nunca em cache aqui). */
-const VERSION = 'ds-v111b-20261124';
+/* Service worker — DS Gestão V114 (Cache e relatório de clientes). Dados ficam no Supabase (nunca em cache aqui). */
+const VERSION = 'ds-v114-20261206';
 const CORE = [
   './',
   'index.html',
@@ -19,7 +19,6 @@ const CORE = [
   'js/sync-produtividade.js',
   'js/v100.js',
   'js/v109.js',
-  'js/v111.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/logo.png',
@@ -56,7 +55,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => /^ds-v\d+-/.test(k) && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

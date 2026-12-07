@@ -286,7 +286,7 @@
         await navigator.share({
           files: [pdfFile],
           title: 'Recibo — ' + clienteNome,
-          text: `Recibo Dagner Design — ${clienteNome}`
+          text: `Olá! Tudo bem? 😊\n\nEsta mensagem foi gerada automaticamente pelo sistema da Dagner Design. Segue o recibo referente aos serviços realizados para ${clienteNome}. Se precisar de algo, estou à disposição!`
         });
         if (typeof toast === 'function') toast('Recibo enviado!', 'ok');
         return;
@@ -301,7 +301,8 @@
       let tel = String(c?.telefone || $('rb-contato')?.value || '').replace(/\D/g, '');
       if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
       const resp = c?.responsavel ? (' ' + String(c.responsavel).trim().split(/\s+/)[0]) : '';
-      const msg = `Olá${resp}! Segue em anexo o recibo referente aos serviços realizados (${clienteNome}). Muito obrigado!`;
+      const nome = resp ? resp.trim() : '';
+      const msg = `Olá${nome ? ', ' + nome : ''}! Tudo bem? 😊\n\nEsta mensagem foi gerada automaticamente pelo sistema da Dagner Design. Segue em anexo o recibo referente aos serviços realizados para ${clienteNome}. Se precisar de algo, estou à disposição!`;
       window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       if (typeof toast === 'function') toast('PDF baixado e WhatsApp aberto! Basta arrastar o arquivo na conversa.', 'ok');
     } catch (err) {

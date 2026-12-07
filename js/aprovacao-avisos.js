@@ -112,7 +112,7 @@ function publicPage(){
   var pg=document.createElement('div'); pg.id='apr-page'; document.body.appendChild(pg);
   var lb=document.createElement('div'); lb.id='apr-lb'; lb.innerHTML='<button type="button" aria-label="Fechar">×</button><img alt="">'; document.body.appendChild(lb);
   lb.onclick=function(){ lb.classList.remove('on'); };
-  var LOGO='icons/logo.png?v=105';
+  var LOGO='icons/logo.png?v=113';
   var HEAD='<div class="hd"><img src="'+LOGO+'" alt="Dagner Design"><div><b>Aprovação de arte</b><span>Confira e responda abaixo</span></div></div>';
   var FOOT='<div class="ft"><img src="'+LOGO+'" alt="">Dagner Design</div>';
   function box(t,s){ pg.innerHTML='<div class="w">'+HEAD+'<div class="bx"><b>'+h(t)+'</b>'+h(s||'')+'</div>'+FOOT+'</div>'; }

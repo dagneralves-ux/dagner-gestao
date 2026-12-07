@@ -21,21 +21,21 @@ function esHtml(ic,t,s,b,oc,sz){
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dagner Gestão">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=105">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=105">
-<title>Dagner Design</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=113">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=113">
+<title>Dagner Gestão</title>
 <meta name="description" content="Aprovação de arte · Dagner Design">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagner Design">
 <meta property="og:title" content="Dagner Design">
 <meta property="og:description" content="Aprovação de arte">
-<meta property="og:image" content="https://gestaodagnerdesigner.netlify.app/icons/icon-512.png?v=105">
+<meta property="og:image" content="https://gestaodagnerdesigner.netlify.app/icons/icon-512.png?v=113">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <!-- Favicon DS Gestão Clientes -->
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=105">
-<link rel="shortcut icon" type="image/png" href="icons/favicon-64.png?v=105">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png?v=113">
+<link rel="shortcut icon" type="image/png" href="icons/favicon-64.png?v=113">
 <link rel="stylesheet" href="libs/tabler/tabler-icons.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css'">
 <script id="jspdf-loader" src="libs/jspdf.umd.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')"></script>
 <script id="jspdf-table-loader" src="libs/jspdf.plugin.autotable.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')"></script>
@@ -73,9 +73,9 @@ function esHtml(ic,t,s,b,oc,sz){
 <div id="setup-screen" style="display:none;position:fixed;inset:0;z-index:500;background:#050505;align-items:center;justify-content:center;padding:20px">
   <div style="background:rgba(10,10,10,0.85);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:28px 24px;width:100%;max-width:540px;max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:mdIn .3s cubic-bezier(.34,1.56,.64,1)">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
-      <img src="icons/logo.png?v=105" width="48" height="48" alt="Logo Dagner" class="ds-auth-logo" decoding="async">
+      <img src="icons/logo.png?v=113" width="48" height="48" alt="Logo Dagner Gestão" class="ds-auth-logo" decoding="async">
       <div>
-        <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:16px;color:#EEF2FF">DAGNER DESIGN</div>
+        <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:16px;color:#EEF2FF">DAGNER GESTÃO</div>
         <div style="font-size:11px;color:#8896B3;margin-top:2px">Configuração inicial — só uma vez</div>
       </div>
     </div>
@@ -119,7 +119,6 @@ CREATE TABLE IF NOT EXISTS clientes (
   instagram text DEFAULT '',
   valor_mensal numeric(10,2) DEFAULT 0,
   dia_cobranca int DEFAULT 0,
-  artes_mes int DEFAULT 0,
   cor text DEFAULT '',
   icone text DEFAULT '',
   capa_url text DEFAULT '',
@@ -278,9 +277,9 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
 <div id="auth-screen" style="display:none;position:fixed;inset:0;z-index:400;background:#050505;align-items:center;justify-content:center;padding:20px">
   <div style="background:rgba(10,10,10,0.85);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:36px 32px;width:100%;max-width:400px;box-shadow:0 24px 80px rgba(0,0,0,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
-      <img src="icons/logo.png?v=105" width="48" height="48" alt="Logo Dagner" class="ds-auth-logo" decoding="async">
+      <img src="icons/logo.png?v=113" width="48" height="48" alt="Logo Dagner Gestão" class="ds-auth-logo" decoding="async">
       <div>
-        <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:17px;color:#EEF2FF">DAGNER DESIGN</div>
+        <div style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:17px;color:#EEF2FF">DAGNER GESTÃO</div>
         <div style="font-size:11px;color:#8896B3;margin-top:2px;letter-spacing:.08em;text-transform:uppercase">Produção</div>
       </div>
     </div>
@@ -317,12 +316,12 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
     <div class="logo" title="Clique para trocar a logo">
       <div class="logo-mark-wrap" onclick="document.getElementById('brand-logo-input').click()">
         <div class="logo-mark" id="logo-mark-text" style="display: none;">DD</div>
-        <img loading="lazy" decoding="async" id="brand-logo-img" src="icons/logo.png?v=105" alt="Logo Dagner" class="brand-logo-img" style="display: block;">
+        <img loading="lazy" decoding="async" id="brand-logo-img" src="icons/logo.png?v=113" alt="Logo Dagner Gestão" class="brand-logo-img" style="display: block;">
         <div class="logo-mark-overlay"><i class="ti ti-camera" style="font-size:13px"></i></div>
       </div>
       <div class="logo-copy">
-        <span class="logo-name">DAGNER DESIGN</span>
-        <span class="logo-sub">Gestão v111</span>
+        <span class="logo-name">DAGNER GESTÃO</span>
+        <span class="logo-sub">Gestão v114</span>
       </div>
     </div>
     <nav class="tabs">
@@ -945,10 +944,6 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
         <input class="finput" id="f-cobranca" type="number" min="1" max="31" placeholder="Ex: 10">
       </div>
       <div class="fgrp">
-        <label class="flabel">Artes por mês</label>
-        <input class="finput" id="f-artes" type="number" min="0" step="1" placeholder="Ex: 12">
-      </div>
-      <div class="fgrp">
         <label class="flabel">Instagram</label>
         <input class="finput" id="f-insta" type="text" placeholder="https://instagram.com/cliente">
       </div>
@@ -1225,13 +1220,12 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   </div>
 </div>
 
-  <script src="js/core.js?v=110"></script>
+  <script src="js/core.js?v=114"></script>
   <script src="js/ui-atalhos.js?v=110"></script>
   <script src="js/kanban-briefing.js?v=110"></script>
   <script src="js/financeiro-despesas.js?v=110"></script>
-  <script src="js/aprovacao-avisos.js?v=110"></script>
-  <script src="js/sync-produtividade.js?v=110"></script>
+  <script src="js/aprovacao-avisos.js?v=113"></script>
+  <script src="js/sync-produtividade.js?v=113"></script>
   <script src="js/v100.js?v=110"></script>
-  <script src="js/v109.js?v=110"></script>
-  <script src="js/v111.js?v=111"></script>
+  <script src="js/v109.js?v=113"></script>
 </body></html>
