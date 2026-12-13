@@ -1,21 +1,8 @@
 /* ── WHATSAPP ── */
 /* ── integração com o RelatPost ── */
 function relatUrl(){ try{ return local140.getItem('ds_relat_url')||''; }catch(e){ return ''; } }
-function setRelatUrl(){
-  var v=prompt('Endereço do RelatPost (ex.: https://meu-relatpost.netlify.app):', relatUrl());
-  if(v===null) return false;
-  var u=v.trim().replace(/\/+$/,'');
-  if(u && !/^https?:\/\/.+\..+/i.test(u)){ toast('Endereço inválido','err'); return false; }
-  try{ local140.setItem('ds_relat_url',u); }catch(e){}
-  try{ if(sb) sb.auth.updateUser({data:{relat_url:u}}); }catch(e){}
-  toast(u?'Endereço do RelatPost salvo':'Endereço removido');
-  return true;
-}
-function openRelat(id){
-  var u=relatUrl();
-  if(!u){ setRelatUrl(); u=relatUrl(); if(!u) return; }
-  window.open(u+(id?'#cliente='+encodeURIComponent(id):''),'_blank','noopener');
-}
+function setRelatUrl(){openRelat()}
+function openRelat(id){switchTab('social');Social200.show(id)}
 function wppCliente(id){
   const c=clientes.find(x=>x.id===id);if(!c) return;
   let msg=`🎨 *DAGNER DESIGN*\n\n*Empresa:* ${c.empresa}\n*Responsável:* ${c.responsavel}\n`;

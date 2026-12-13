@@ -23,7 +23,7 @@ function esHtml(ic,t,s,b,oc,sz){
 <meta name="apple-mobile-web-app-title" content="Dagner Gestão">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=113">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=113">
-<title>Dagner Gestão · V160</title>
+<title>Dagner Gestão · V201</title>
 <meta name="description" content="Aprovação de arte · Dagner Design">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagner Design">
@@ -40,12 +40,12 @@ function esHtml(ic,t,s,b,oc,sz){
 <script id="jspdf-loader" src="libs/jspdf.umd.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')"></script>
 <script id="jspdf-table-loader" src="libs/jspdf.plugin.autotable.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')"></script>
 <script src="libs/supabase.min.js" onerror="_loadScriptFallback('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')"></script>
-<link rel="stylesheet" href="css/foundation.css?v=160">
-<link rel="stylesheet" href="css/components.css?v=160">
-<link rel="stylesheet" href="css/screens.css?v=160">
-<link rel="stylesheet" href="css/system.css?v=160">
-<link rel="stylesheet" href="css/pro.css?v=160">
-<link rel="stylesheet" href="css/design150.css?v=160"><link rel="stylesheet" href="css/cloud160.css?v=160"></head>
+<link rel="stylesheet" href="css/foundation.css?v=201">
+<link rel="stylesheet" href="css/components.css?v=201">
+<link rel="stylesheet" href="css/screens.css?v=201">
+<link rel="stylesheet" href="css/system.css?v=201">
+<link rel="stylesheet" href="css/pro.css?v=201">
+<link rel="stylesheet" href="css/design150.css?v=201"><link rel="stylesheet" href="css/cloud160.css?v=201"></head>
 <body id="ds116">
 <div class="v34-grid" aria-hidden="true"></div>
 <div class="app-glow" aria-hidden="true">
@@ -98,11 +98,11 @@ function esHtml(ic,t,s,b,oc,sz){
     </div>
     <div style="display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:13px">
       <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E8EBF0,#E8EBF0);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">2</div>
-      <div style="color:#8896B3;line-height:1.6">Se já usa o Gestão, mantenha o projeto atual e execute somente DS-Gestao-V160.sql. Para uma instalação vazia, clique em <strong style="color:#EEF2FF">New project</strong>, dê um nome e aguarde ~2 min.</div>
+      <div style="color:#8896B3;line-height:1.6">Se a V160 já está instalada, mantenha o projeto atual e execute somente DS-Gestao-V200.sql. Para uma instalação vazia, clique em <strong style="color:#EEF2FF">New project</strong>, dê um nome e aguarde ~2 min.</div>
     </div>
     <div style="display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:13px">
       <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E8EBF0,#E8EBF0);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">3</div>
-      <div style="color:#8896B3;line-height:1.6"><strong style="color:#EEF2FF">Somente para uma base vazia. Em um projeto existente, pule este bloco.</strong> Em uma instalação nova, execute o esquema inicial no SQL Editor e depois o arquivo separado DS-Gestao-V160.sql.<pre id="setup-sql" style="max-height:150px;overflow:auto;background:#0C1020;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px;font-size:10.5px;color:#E8EBF0;overflow-x:auto;margin-top:6px;line-height:1.6">-- ── Esquema completo DS Gestão V108 (seguro para bancos novos ou já existentes) ──
+      <div style="color:#8896B3;line-height:1.6"><strong style="color:#EEF2FF">Somente para uma base vazia. Em um projeto existente, pule este bloco.</strong> Em uma instalação nova, execute o esquema inicial no SQL Editor e depois o arquivo separado DS-Gestao-V160.sql e depois DS-Gestao-V200.sql.<pre id="setup-sql" style="max-height:150px;overflow:auto;background:#0C1020;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px;font-size:10.5px;color:#E8EBF0;overflow-x:auto;margin-top:6px;line-height:1.6">-- ── Esquema completo DS Gestão V108 (seguro para bancos novos ou já existentes) ──
 CREATE TABLE IF NOT EXISTS clientes (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -319,7 +319,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       </div>
       <div class="logo-copy">
         <span class="logo-name">DAGNER GESTÃO</span>
-        <span class="logo-sub">Gestão V160</span>
+        <span class="logo-sub">Gestão V201</span>
       </div>
     </div>
     <nav class="tabs">
@@ -341,7 +341,8 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <button class="tab" data-tab="demandas" onclick="switchTab('demandas')">
         <i class="ti ti-layout-kanban"></i><span>Demandas</span>
       </button>
-       <button class="tab" data-tab="tarefas" onclick="switchTab('tarefas')">
+       <button class="tab" data-tab="social" onclick="openRelat()"><i class="ti ti-brand-instagram"></i><span>Social</span></button>
+       <button class="tab" data-tab="tarefas"  onclick="switchTab('tarefas')">
         <i class="ti ti-checkbox"></i><span>Tarefas</span><span class="tab-badge" id="badge-tarefas" style="display:none">0</span>
       </button>
     </nav>
@@ -364,12 +365,10 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
         <span class="backup-status-dot"></span>
         <span class="backup-status-text">Backup: nunca</span>
       </span>
-      <button class="btn btn-rel" onclick="openRelat()" data-tip="Abrir RelatPost (relatórios de posts)">
+      <button class="btn btn-rel" onclick="openRelat()" data-tip="Publicações e relatórios">
         <i class="ti ti-chart-bar"></i><span class="btn-txt">Relatórios</span>
       </button>
-      <button class="btn btn-rel-cfg" onclick="setRelatUrl()" data-tip="Endereço do RelatPost">
-        <i class="ti ti-link"></i><span class="btn-txt">Endereço do RelatPost</span>
-      </button>
+      
       <button class="btn btn-pix-cfg" onclick="v109OpenPixModal()" data-tip="Configurar minha chave PIX">
         <i class="ti ti-qrcode"></i><span class="btn-txt">Minha chave PIX</span>
       </button>
@@ -394,6 +393,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   <i class="ti ti-arrow-right" style="font-size:16px;color:#555;flex-shrink:0"></i>
 </div>
 <!-- ══ HOJE ══ -->
+<div class="section" id="sec-social"><div id="social200"></div></div>
 <div class="section active" id="sec-hoje">
 <div class="studio-summary">  <div id="hoje-banner" class="hoje-banner">
     <div class="hoje-banner-row">
@@ -1256,7 +1256,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
 </div>
 
 <dialog id="hub130" aria-labelledby="h-title">
- <div class="h-top"><div><span class="eyebrow130">Dagner Gestão · V160</span><h2 id="h-title">Configurações</h2></div><button aria-label="Fechar" data-do="close"><i class="ti ti-x"></i></button></div>
+ <div class="h-top"><div><span class="eyebrow130">Dagner Gestão · V201</span><h2 id="h-title">Configurações</h2></div><button aria-label="Fechar" data-do="close"><i class="ti ti-x"></i></button></div>
  <div class="h-tabs" role="group" aria-label="Central">
   <button data-pane="prefs">Preferências</button><button data-pane="inbox">Avisos</button><button data-pane="copies">Backups</button>
  </div>
@@ -1270,7 +1270,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
    <label><span>Reduzir movimentos</span><input type="checkbox" data-pref="motion"></label>
    <label><span>Produção compacta</span><input type="checkbox" data-pref="compact"></label>
    <h3>Conta e integrações</h3>
-   <div class="h-links"><button data-do="pix"><i class="ti ti-qrcode"></i> Minha chave PIX</button><button data-do="rel"><i class="ti ti-link"></i> RelatPost</button><button data-do="sync"><i class="ti ti-refresh"></i> Sincronização</button><button data-do="alerts"><i class="ti ti-bell"></i> Avisos</button></div>
+   <div class="h-links"><button data-do="pix"><i class="ti ti-qrcode"></i> Minha chave PIX</button><button data-do="rel"><i class="ti ti-brand-instagram"></i> Social</button><button data-do="sync"><i class="ti ti-refresh"></i> Sincronização</button><button data-do="alerts"><i class="ti ti-bell"></i> Avisos</button></div>
    <p id="live130">Conecte-se para sincronizar.</p>
   </section>
   <section data-view130="inbox" hidden>
@@ -1312,40 +1312,40 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   <div id="s-content" tabindex="-1"></div>
   <div class="s-foot"><button data-op="edit"><i class="ti ti-pencil"></i> Editar cliente</button><button data-op="new" class="s-accent"><i class="ti ti-plus"></i> Nova demanda</button></div>
 </dialog>
-<script src="js/ledger.js?v=160"></script>
-<script src="js/shared.js?v=160"></script>
-<script src="js/core.js?v=160"></script>
-<script src="js/sync.js?v=160"></script>
-<script src="js/tasks.js?v=160"></script>
-<script src="js/client-store.js?v=160"></script>
-<script src="js/deliveries.js?v=160"></script>
-<script src="js/today.js?v=160"></script>
-<script src="js/calendar.js?v=160"></script>
-<script src="js/clients.js?v=160"></script>
-<script src="js/production.js?v=160"></script>
-<script src="js/navigation.js?v=160"></script>
-<script src="js/exports.js?v=160"></script>
-<script src="js/backup.js?v=160"></script>
-<script src="js/interface.js?v=160"></script>
-<script src="js/receipts.js?v=160"></script>
-<script src="js/seasonal.js?v=160"></script>
-<script src="js/billing.js?v=160"></script>
-<script src="js/shortcuts.js?v=160"></script>
-<script src="js/board.js?v=160"></script>
-<script src="js/expenses.js?v=160"></script>
-<script src="js/approvals.js?v=160"></script>
-<script src="js/productivity.js?v=160"></script>
-<script src="js/filters.js?v=160"></script>
-<script src="js/time-payments.js?v=160"></script>
-<script src="js/motion.js?v=160"></script>
-<script src="js/keyboard.js?v=160"></script>
-<script src="js/reports.js?v=160"></script>
-<script src="js/profile.js?v=160"></script>
-<script src="js/dashboard.js?v=160"></script>
-<script src="js/periods.js?v=160"></script>
-<script src="js/vault.js?v=160"></script>
-<script src="js/hub.js?v=160"></script>
-<script src="js/live.js?v=160"></script>
-<script src="js/pro.js?v=160"></script>
-<script src="js/studio150.js?v=160"></script><script src="js/design150.js?v=160"></script><script src="js/cloud160.js?v=160"></script><script src="js/start.js?v=160"></script>
+<script src="js/ledger.js?v=201"></script>
+<script src="js/shared.js?v=201"></script>
+<script src="js/core.js?v=201"></script>
+<script src="js/sync.js?v=201"></script>
+<script src="js/tasks.js?v=201"></script>
+<script src="js/client-store.js?v=201"></script>
+<script src="js/deliveries.js?v=201"></script>
+<script src="js/today.js?v=201"></script>
+<script src="js/calendar.js?v=201"></script>
+<script src="js/clients.js?v=201"></script>
+<script src="js/production.js?v=201"></script>
+<script src="js/navigation.js?v=201"></script>
+<script src="js/exports.js?v=201"></script>
+<script src="js/backup.js?v=201"></script>
+<script src="js/interface.js?v=201"></script>
+<script src="js/receipts.js?v=201"></script>
+<script src="js/seasonal.js?v=201"></script>
+<script src="js/billing.js?v=201"></script>
+<script src="js/shortcuts.js?v=201"></script>
+<script src="js/board.js?v=201"></script>
+<script src="js/expenses.js?v=201"></script>
+<script src="js/approvals.js?v=201"></script>
+<script src="js/productivity.js?v=201"></script>
+<script src="js/filters.js?v=201"></script>
+<script src="js/time-payments.js?v=201"></script>
+<script src="js/motion.js?v=201"></script>
+<script src="js/keyboard.js?v=201"></script>
+<script src="js/reports.js?v=201"></script>
+<script src="js/profile.js?v=201"></script>
+<script src="js/dashboard.js?v=201"></script>
+<script src="js/periods.js?v=201"></script>
+<script src="js/vault.js?v=201"></script>
+<script src="js/hub.js?v=201"></script>
+<script src="js/live.js?v=201"></script>
+<script src="js/pro.js?v=201"></script>
+<script src="js/studio150.js?v=201"></script><script src="js/design150.js?v=201"></script><script src="js/cloud160.js?v=201"></script><script src="js/social200.js?v=201"></script><script src="js/start.js?v=201"></script>
 </body></html>

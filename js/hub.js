@@ -97,7 +97,7 @@
      const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);return;
    }
    hub.close();
-   const action={alerts:()=>v63Bell(),pix:()=>v109OpenPixModal(),rel:setRelatUrl,sync:()=>$('sync-dot').click(),export:backupData,import:restoreData};
+   const action={alerts:()=>v63Bell(),pix:()=>v109OpenPixModal(),rel:()=>openRelat(),sync:()=>$('sync-dot').click(),export:backupData,import:restoreData};
    action[a]?.();
  };
  Object.assign(DS130,{openSettings,record});

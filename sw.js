@@ -1,5 +1,5 @@
-/* Service worker — DS Gestão V160. Dados ficam no Supabase (nunca em cache aqui). */
-const VERSION = 'ds-v160-20261212';
+/* Service worker — DS Gestão V201. Dados ficam no Supabase (nunca em cache aqui). */
+const VERSION = 'ds-v201-20261212';
 const CORE = [
   './',
   'index.html',
@@ -38,7 +38,7 @@ const CORE = [
   'js/vault.js',
   'js/hub.js',
   'js/live.js',
-  'js/cloud160.js','css/cloud160.css','js/start.js',
+  'js/cloud160.js','css/cloud160.css','js/social200.js','css/social200.css','js/start.js',
   'css/foundation.css',
   'css/components.css',
   'css/screens.css',

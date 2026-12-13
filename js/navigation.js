@@ -11,6 +11,7 @@ function render(){ if(_appUserId) queueCache122();
    TABS / MODAL
 ════════════════════════════════════ */
 function switchTab(tab){
+  if(tab==='social') Social200.mount();
   document.querySelectorAll('nav.tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===`sec-${tab}`));
   if(tab==='cobranca') renderCobranca();
@@ -95,7 +96,7 @@ async function saveCliente(){
       clientes.sort((a,b)=>a.empresa.localeCompare(b.empresa,'pt-BR'));
       toast('Cliente cadastrado!','ok');
     }
-    closeModal(); render(); setSyncStatus('ok');
+    closeModal(); render(); Social200.refresh(); setSyncStatus('ok');
   }catch(e){setSyncStatus('error');toast('Erro ao salvar: '+e.message,'err');}
   finally{isSavingCliente=false; if(btn){btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> Salvar';}}
 }

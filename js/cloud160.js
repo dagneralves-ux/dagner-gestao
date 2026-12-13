@@ -260,7 +260,7 @@ function selection(s){
   const rows=['log','read'].includes(k)?[{name:k,value:doc[k]}]:Object.entries(doc[k]).map(([name,value])=>({name,value}));
   if(rows.length)s.options.push({label:labels[k],k,rows,part:true});
  }
- page('Cópia verificada',`<p>${stamp(s.snapshot.at)} · O conteúdo confere com a soma de verificação gravada. Selecione um registro para consultar ou recuperar. Restaure o cliente antes dos seus vínculos.</p>
+ page('Cópia verificada',`<p>${stamp(s.snapshot.at)} · O conteúdo confere com a soma de verificação gravada. ${payload.social200?'Social incluído. Para recuperar publicações ausentes, baixe este arquivo e use Importar backup no módulo Social. ':''}Selecione um registro para consultar ou recuperar. Restaure o cliente antes dos seus vínculos.</p>
  ${button('history','Voltar')} ${button('download','Baixar arquivo de consulta')}
  <label>Categoria<select id="group160">${s.options.map((a,i)=>`<option value="${i}">${a.label} · ${a.rows.length}</option>`).join('')}</select></label>
  <label>Buscar<input id="search160" type="search" placeholder="Nome, data ou descrição"></label><div id="rows160"></div>`);

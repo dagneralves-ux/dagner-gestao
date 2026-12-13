@@ -84,3 +84,6 @@ html[data-theme] body#ds116 #pulse123 article.ds-lit:hover,html[data-theme] body
 #lab150 .canvas150 img{cursor:crosshair}
 #ds116 #lab150 .row150 a{display:inline-flex}
 #ds116 #lab150 .body150 button[data-do150=choose]{margin-bottom:6px}
+
+@media(max-width:1099px){html[data-theme] body#ds116 header nav.tabs.tabs .tab.tab{flex:1 1 0!important;min-width:0!important;max-width:48px!important;padding-inline:0!important}html[data-theme] body#ds116 nav.tabs.tabs{gap:2px!important}}
+@media(max-width:430px){html[data-theme] #ds116 nav.tabs.tabs .tab .icon150{font-size:18px!important}}

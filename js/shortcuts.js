@@ -87,6 +87,7 @@ window._dsPostRenderFns = window._dsPostRenderFns || [];
     {id:'clientes', label:'Clientes', kw:'empresas cadastro', icon:'ti-users'},
     {id:'cobranca', label:'Financeiro', kw:'cobranca pagamentos despesas recibo', icon:'ti-cash'},
     {id:'producao', label:'Produção', kw:'semana mes lote', icon:'ti-user-check'},
+    {id:'social',label:'Social media',kw:'relatpost posts publicacoes lembretes',icon:'ti-brand-instagram'},
     {id:'demandas', label:'Demandas', kw:'kanban briefing aprovacao', icon:'ti-layout-kanban'},
     {id:'tarefas', label:'Tarefas', kw:'pendentes checklist', icon:'ti-checkbox'},
   ];

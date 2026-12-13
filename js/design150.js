@@ -6,6 +6,7 @@
  'M20 8H5a2 2 0 0 1 0-4h12v4M3 6v12q0 2 2 2h15V8m1 4h-5a2 2 0 0 0 0 4h5z',
  'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
  'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M8 8v8m4-8v4m4-4v6',
+ 'M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 7h.1',
  'M4 6l2 2 3-4m3 2h8M4 13l2 2 3-4m3 2h8M4 20h4m4 0h8'];
  document.querySelectorAll('.tabs [data-tab]').forEach((t,i)=>{
   for(const el of [t.querySelector('i'),document.querySelector('#sec-'+t.dataset.tab+' .studio-mark')]){
