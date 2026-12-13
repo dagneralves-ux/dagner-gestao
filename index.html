@@ -23,7 +23,7 @@ function esHtml(ic,t,s,b,oc,sz){
 <meta name="apple-mobile-web-app-title" content="Dagner Gestão">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=113">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=113">
-<title>Dagner Gestão</title>
+<title>Dagner Gestão · V160</title>
 <meta name="description" content="Aprovação de arte · Dagner Design">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagner Design">
@@ -40,16 +40,13 @@ function esHtml(ic,t,s,b,oc,sz){
 <script id="jspdf-loader" src="libs/jspdf.umd.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')"></script>
 <script id="jspdf-table-loader" src="libs/jspdf.plugin.autotable.min.js" onerror="_loadScriptFallback('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')"></script>
 <script src="libs/supabase.min.js" onerror="_loadScriptFallback('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')"></script>
-
-  <link rel="stylesheet" href="css/base.css?v=110">
-  <link rel="stylesheet" href="css/modules.css?v=110">
-  <link rel="stylesheet" href="css/theme-dark-gold.css?v=110">
-  <link rel="stylesheet" href="css/v100.css?v=110">
-  <link rel="stylesheet" href="css/v102.css?v=110">
-  <link rel="stylesheet" href="css/v109.css?v=110">
-  <link rel="stylesheet" href="css/v111.css?v=111">
-</head>
-<body>
+<link rel="stylesheet" href="css/foundation.css?v=160">
+<link rel="stylesheet" href="css/components.css?v=160">
+<link rel="stylesheet" href="css/screens.css?v=160">
+<link rel="stylesheet" href="css/system.css?v=160">
+<link rel="stylesheet" href="css/pro.css?v=160">
+<link rel="stylesheet" href="css/design150.css?v=160"><link rel="stylesheet" href="css/cloud160.css?v=160"></head>
+<body id="ds116">
 <div class="v34-grid" aria-hidden="true"></div>
 <div class="app-glow" aria-hidden="true">
   <div class="blob-arc"></div>
@@ -62,7 +59,8 @@ function esHtml(ic,t,s,b,oc,sz){
 <!-- ══ LOADING ══ -->
 <div id="loading-overlay" style="position: fixed; inset: 0px; z-index: 600; background: #0F1114; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; backdrop-filter: blur(4px);">
   <div style="width:42px;height:42px;border-radius:50%;border:3px solid rgba(220,38,38,.2);border-top-color:#E8EBF0;animation:spin .7s linear infinite"></div>
-  <div id="loading-msg" style="font-size:13px;color:#8896B3">Carregando...</div>
+  <div class="ds-loading-preview" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+  <div role="status" id="loading-msg" style="font-size:13px;color:#8896B3">Carregando...</div>
   <button id="loading-cancel" onclick="forceSetup()" style="display:none;margin-top:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#8896B3;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:12px;font-family:Inter,system-ui,sans-serif">
     Reconfigurar chaves
   </button>
@@ -100,11 +98,11 @@ function esHtml(ic,t,s,b,oc,sz){
     </div>
     <div style="display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:13px">
       <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E8EBF0,#E8EBF0);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">2</div>
-      <div style="color:#8896B3;line-height:1.6">Clique em <strong style="color:#EEF2FF">New project</strong>, dê um nome e aguarde ~2 min.</div>
+      <div style="color:#8896B3;line-height:1.6">Se já usa o Gestão, mantenha o projeto atual e execute somente DS-Gestao-V160.sql. Para uma instalação vazia, clique em <strong style="color:#EEF2FF">New project</strong>, dê um nome e aguarde ~2 min.</div>
     </div>
     <div style="display:flex;gap:12px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:13px">
       <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E8EBF0,#E8EBF0);color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">3</div>
-      <div style="color:#8896B3;line-height:1.6"><strong style="color:#EEF2FF">SQL Editor → New query</strong> → cole e execute (também disponível em <code>supabase-schema-v108.sql</code>):<pre id="setup-sql" style="max-height:150px;overflow:auto;background:#0C1020;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px;font-size:10.5px;color:#E8EBF0;overflow-x:auto;margin-top:6px;line-height:1.6">-- ── Esquema completo DS Gestão V108 (seguro para bancos novos ou já existentes) ──
+      <div style="color:#8896B3;line-height:1.6"><strong style="color:#EEF2FF">Somente para uma base vazia. Em um projeto existente, pule este bloco.</strong> Em uma instalação nova, execute o esquema inicial no SQL Editor e depois o arquivo separado DS-Gestao-V160.sql.<pre id="setup-sql" style="max-height:150px;overflow:auto;background:#0C1020;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px;font-size:10.5px;color:#E8EBF0;overflow-x:auto;margin-top:6px;line-height:1.6">-- ── Esquema completo DS Gestão V108 (seguro para bancos novos ou já existentes) ──
 CREATE TABLE IF NOT EXISTS clientes (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -321,7 +319,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       </div>
       <div class="logo-copy">
         <span class="logo-name">DAGNER GESTÃO</span>
-        <span class="logo-sub">Gestão v115</span>
+        <span class="logo-sub">Gestão V160</span>
       </div>
     </div>
     <nav class="tabs">
@@ -349,8 +347,8 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
     </nav>
     <div class="hdr-actions">
       <button class="btn v34-search" type="button" onclick="v34OpenCmdk()" title="Buscar (Ctrl+K)"><i class="ti ti-search"></i><span class="btn-txt">Buscar</span><kbd>Ctrl K</kbd></button>
-      <button class="btn" id="bell-btn" type="button" onclick="v63Bell(event)" data-tip="Avisos"><i class="ti ti-bell"></i><span class="bell-n">0</span></button>
-      <span id="sync-dot"><span class="sync-orb"></span><span class="sync-lbl">Sincronizado</span></span>
+      <button class="btn" id="bell-btn" type="button" onclick="v63Bell(event)" data-tip="Notificações" aria-label="Notificações"><i class="ti ti-bell"></i><span class="bell-n">0</span></button>
+      <button type="button" id="sync-dot" aria-haspopup="dialog" aria-label="Abrir sincronização"><span class="sync-orb"></span><span class="sync-lbl">Aguardando</span></button>
       <span id="user-pill" style="display: none; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06); font-size: 11px; color: rgb(136, 150, 179); margin-right: 4px;"><span style="width:6px;height:6px;border-radius:50%;background:#10B981;flex-shrink:0;display:inline-block"></span><span id="user-email-lbl" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></span>
       <button class="btn" onclick="handleLogout()" style="color:#f87171;border-color:rgba(248,113,113,.2)" data-tip="Encerrar sessão"><i class="ti ti-logout"></i><span class="btn-txt">Sair</span></button>
       <div class="hdr-sep"></div>
@@ -397,17 +395,10 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
 </div>
 <!-- ══ HOJE ══ -->
 <div class="section active" id="sec-hoje">
-  <section class="v100-focus" aria-labelledby="v100-focus-title">
-    <div class="v100-focus-head">
-      <div><span class="v100-eyebrow"><i class="ti ti-bolt"></i> Seu dia em foco</span><h2 id="v100-focus-title">O que precisa de atenção</h2><p id="v100-focus-sub">Atalhos para as pendências mais importantes.</p></div>
-      <button type="button" class="v100-ghost" onclick="v100OpenFocusTab()">Ver pendências <i class="ti ti-arrow-up-right"></i></button>
-    </div>
-    <div class="v100-focus-grid" id="v100-focus-grid" aria-live="polite"><div class="v100-focus-loading">Carregando prioridades...</div></div>
-  </section>
-  <div id="hoje-banner" class="hoje-banner">
+<div class="studio-summary">  <div id="hoje-banner" class="hoje-banner">
     <div class="hoje-banner-row">
       <div class="hoje-banner-info">
-        <div class="ds-greeting-line"><div class="hoje-greeting" id="hoje-greeting">Olá</div><span class="ds-wave" role="img" aria-label="Mão acenando" tabindex="0">👋</span></div>
+        <div class="studio-day"><i class="ti ti-sun"></i> Painel de hoje</div><div class="ds-greeting-line"><div class="hoje-greeting" id="hoje-greeting">Olá</div><span class="ds-wave" role="img" aria-label="Mão acenando" tabindex="0">👋</span></div>
         <div class="hoje-date" id="hoje-date">Carregando...</div>
         <div class="hoje-progress-row" id="hoje-progress-row" style="display: none;">
           <div class="hoje-progress-bar"><div class="hoje-progress-fill" id="hoje-fill" style="width: 0%;"></div></div>
@@ -424,21 +415,24 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       </div>
     </div>
   </div>
-  <section class="kpi-strip" aria-label="Indicadores">
-    <div class="kpi kpi-gold" data-kpi-icon="ti ti-rocket">
-      <div class="kpi-ic"><i class="ti ti-rocket"></i></div>
-      <div class="kpi-meta"><span class="kpi-lbl">Entregas na semana</span><strong id="kpi-semana">–</strong><small id="kpi-semana-sub"></small></div>
+  <section class="v100-focus" aria-labelledby="v100-focus-title">
+    <div class="v100-focus-head">
+      <div><span class="v100-eyebrow"><i class="ti ti-bolt"></i> Seu dia em foco</span><h2 id="v100-focus-title">Pendências</h2><p id="v100-focus-sub">Atalhos para as pendências mais importantes.</p></div>
+      <button type="button" class="v100-ghost" onclick="v100OpenFocusTab()">Ver pendências <i class="ti ti-arrow-up-right"></i></button>
     </div>
-    <div class="kpi kpi-gold" data-kpi-icon="ti ti-users-group">
-      <div class="kpi-ic"><i class="ti ti-users-group"></i></div>
-      <div class="kpi-meta"><span class="kpi-lbl">Clientes ativos</span><strong id="kpi-ativos">–</strong><small id="kpi-ativos-sub"></small></div>
-    </div>
-    <div class="kpi" data-kpi-icon="ti ti-calendar-event">
-      <div class="kpi-ic"><i class="ti ti-calendar-event"></i></div>
-      <div class="kpi-meta"><span class="kpi-lbl">Entregas no mês</span><strong id="kpi-mes">–</strong><small id="kpi-mes-sub"></small></div>
-    </div>
+    <div class="v100-focus-grid" id="v100-focus-grid" aria-live="polite"><div class="v100-focus-loading">Carregando prioridades...</div></div>
   </section>
-  <div class="hoje-grid">
+</div>  <section id="pulse123" data-pane="work" aria-label="Visão geral">
+    <div id="tabs123" role="group" aria-label="Indicador em destaque">
+      <button data-act="tab-work" aria-pressed="true">Entregas</button>
+      <button data-act="tab-cash" aria-pressed="false">Financeiro</button>
+      <button data-act="tab-care" aria-pressed="false">Atenção</button>
+    </div>
+    <article id="work123"></article>
+    <article id="cash123"></article>
+    <article id="care123"></article>
+  </section>
+  <section id="insight150"></section><div class="hoje-grid">
     <div class="hoje-grid-left">
       <div id="hoje-done-all" class="hoje-done-all" style="display: none;">
         <i class="ti ti-confetti hoje-done-icon"></i>
@@ -446,7 +440,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
         <div class="hoje-done-sub">Todas as publicações do dia foram concluídas.</div>
       </div>
       <div id="hoje-free" class="hoje-free" style="display:none">
-        <span class="hoje-free-icon">🌴</span>
+        <span class="hoje-free-icon"><i class="ti ti-calendar-check"></i></span>
         <div class="hoje-free-ttl">Dia livre!</div>
         <div class="hoje-free-sub">Nenhuma publicação agendada para hoje.</div>
       </div>
@@ -538,29 +532,30 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   <div class="cal-nav">
     <div>
       <div class="cal-nav-month" id="cal-nav-month">—</div>
-      <div style="font-size:13px;color:var(--t2);margin-top:3px" id="cal-nav-sub">Clique em um dia para ver detalhes e marcar concluído</div>
+      <div style="font-size:13px;color:var(--t2);margin-top:3px" id="cal-nav-sub">Abra uma data para consultar tarefas e registrar entregas.</div>
     </div>
     <div class="cal-nav-controls">
-      <button class="btn" onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
-      <button class="btn" onclick="gotoToday()"><i class="ti ti-calendar-today"></i><span>Hoje</span></button>
-      <button class="btn" onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
+      <button class="btn" aria-label="Mês anterior" onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+      <button class="btn" onclick="gotoToday()"><i class="ti ti-calendar-event"></i><span>Hoje</span></button>
+      <button class="btn" aria-label="Mês seguinte" onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
       <div style="width:1px;height:20px;background:var(--border2);margin:0 4px"></div>
       <button class="btn btn-primary sz-add-btn" onclick="openSzModal()"><i class="ti ti-sparkles"></i><span>Data sazonal</span></button>
     </div>
   </div>
-  <div class="v100-cal-view" role="group" aria-label="Visualização do calendário">
-    <span><i class="ti ti-layout-grid"></i> Visualização</span>
+  <div class="tools150"><button data-do150="heat"><i class="ti ti-grid-dots"></i> Mapa de produtividade</button><button data-do150="week">Planejar semana</button><small>Arraste uma publicação ou abra o dia para ajustar as artes.</small></div><div class="v100-cal-view" role="group" aria-label="Visualização do calendário">
+    <button type="button" class="btn prolink" onclick="Pro.open('week')"><i class="ti ti-calendar-week"></i>Semana</button><button type="button" class="jump124" data-jump="cal"><i class="ti ti-calendar-event"></i> Escolher mês</button>
     <div class="v100-segment" id="v100-cal-segment">
       <button type="button" class="active" data-calendar-view="mes" aria-pressed="true" onclick="v100SetCalView('mes')"><i class="ti ti-calendar-month"></i> Mês</button>
       <button type="button" data-calendar-view="agenda" aria-pressed="false" onclick="v100SetCalView('agenda')"><i class="ti ti-list-details"></i> Agenda</button>
     </div>
   </div>
-  <div class="cal-month-progress" id="cal-month-progress">
+  <div class="summary124" id="cal124"><div class="cal-month-progress" id="cal-month-progress">
     <div class="cal-month-stat"><strong id="cal-done-count">0</strong> de <strong id="cal-total-count">0</strong> publicações</div>
     <div class="cal-month-bar"><div class="cal-month-fill" id="cal-month-fill" style="width: 0%;"></div></div>
     <div id="cal-month-pct" class="cal-month-pct">0%</div>
     <div id="cal-pending-stat" class="cal-month-stat"><span style="color:var(--t3)">—</span></div>
   </div>
+  <div class="stats124" id="calstats124" role="group" aria-label="Destacar datas"></div></div>
   <div class="cal-grid-outer" id="v100-calendar-grid">
     <div class="cal-head-row">
       <div class="cal-head-cell wknd">DOM</div>
@@ -589,9 +584,9 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
         <div class="sz-library-toolbar" id="sz-library-toolbar">
           <button class="btn btn-primary sz-add-all-btn" id="sz-add-month-btn" onclick="szAddMonthToCalendar()"><i class="ti ti-plus"></i><span>Adicionar todas do mês</span></button>
           <div class="sz-library-monthnav">
-            <button class="btn btn-icon" onclick="changeMonth(-1)" title="Mês anterior"><i class="ti ti-chevron-left"></i></button>
+            <button class="btn btn-icon" aria-label="Mês anterior" onclick="changeMonth(-1)" title="Mês anterior"><i class="ti ti-chevron-left"></i></button>
             <div class="sz-library-monthlbl" id="sz-cal-count-lbl">Novembro 2026</div>
-            <button class="btn btn-icon" onclick="changeMonth(1)" title="Próximo mês"><i class="ti ti-chevron-right"></i></button>
+            <button class="btn btn-icon" aria-label="Mês seguinte" onclick="changeMonth(1)" title="Próximo mês"><i class="ti ti-chevron-right"></i></button>
           </div>
         </div>
       </div>
@@ -607,7 +602,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <h2>Clientes</h2>
       <p id="clients-count">Carregando clientes...</p>
     </div>
-    <div class="sec-hdr-r">
+    <div class="sec-hdr-r"><button type="button" class="btn prolink" onclick="Pro.open('studio')"><i class="ti ti-palette"></i>Estúdio</button>
       <button class="btn btn-primary" onclick="openModal()">
         <i class="ti ti-plus"></i> Novo cliente
       </button>
@@ -618,7 +613,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   <div class="client-filter-bar">
     <div class="cfilter-search">
       <i class="ti ti-search"></i>
-      <input type="text" id="cfilter-input" placeholder="Buscar por nome ou responsável..." oninput="clientesBusca=this.value;renderClientes()">
+      <input type="text" id="cfilter-input" placeholder="Buscar nome, contato ou Instagram…" oninput="clientesBusca=this.value;renderClientes()">
     </div>
     <div class="cfilter-status">
       <button class="cfilter-btn" onclick="setCF('todos',this)">Todos</button>
@@ -630,6 +625,8 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <option value="nome">Nome A→Z</option>
       <option value="valor">Valor ↓</option>
       <option value="midias">Mídias ↓</option>
+      <option value="tempo">Mais tempo no mês</option>
+      <option value="hora">Recebido por hora ↓</option>
     </select>
   </div>
   <div class="clients-grid" id="clients-grid"></div>
@@ -643,16 +640,38 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <h2>Financeiro</h2>
       <p id="cb-subtitle">Mensalidades do mês</p>
     </div>
-    <div class="sec-hdr-r">
+    <div class="sec-hdr-r"><button type="button" class="btn prolink" onclick="Pro.open('finance')"><i class="ti ti-chart-line"></i>Rentabilidade</button>
       <div class="cb-nav">
         <button class="btn" onclick="cbChangeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
         <div class="cb-nav-month" id="cb-nav-lbl">—</div>
         <button class="btn" onclick="cbChangeMonth(1)"><i class="ti ti-chevron-right"></i></button>
-        <button class="btn" onclick="cbGoToday()"><i class="ti ti-calendar-today"></i><span class="btn-txt">Mês atual</span></button>
+        <button class="btn" aria-label="Mês atual" title="Mês atual" onclick="cbGoToday()"><i class="ti ti-calendar-event"></i><span class="btn-txt">Mês atual</span></button>
       </div>
     </div>
   </div>
-  <div class="fn-seg" id="fn-seg"><button class="on" data-v="cob" onclick="v62Seg('cob')">Cobranças</button><button data-v="desp" onclick="v62Seg('desp')">Despesas</button></div>
+  <div class="fn-seg" id="fn-seg"><button class="on" data-v="cob" onclick="v62Seg('cob')">Cobranças</button><button data-v="desp" onclick="v62Seg('desp')">Despesas</button><button data-v="reports" onclick="v62Seg('reports')">Relatórios</button></div>
+  <section id="r120" aria-label="Relatórios financeiros">
+    <div class="r-tools"><div><h3>Visão financeira</h3><small id="r-period"></small></div>
+      <div class="r-buttons"><button class="btn" id="r-csv"><i class="ti ti-file-spreadsheet"></i>CSV</button><button class="btn btn-primary" id="r-pdf"><i class="ti ti-file-export"></i>Exportar PDF</button></div>
+    </div>
+    <div id="r-kpis"></div>
+    <div class="r-cols">
+      <article><h3>Últimos 12 meses</h3><div class="r-legend"><span>Receitas</span><span>Despesas</span></div>
+        <div id="r-chart"></div><div id="r-detail" aria-live="polite"></div>
+      </article>
+      <article id="r-goal">
+        <h3>Meta de recebimentos</h3><div id="r-track"></div>
+        <form id="r-form"><label for="r-amount" id="r-label">Meta mensal em reais</label>
+          <div><input id="r-amount" type="text" inputmode="decimal" maxlength="16" placeholder="R$ 0,00" required><button class="btn btn-primary" type="submit">Salvar</button></div>
+          <button type="button" id="r-clear" hidden>Remover meta</button>
+        </form>
+      </article>
+    </div>
+    <article id="r-forecast"></article>
+    <article id="r-debt"></article>
+    <details id="r-list"><summary>Demonstrativo dos 12 meses</summary><div id="r-table"></div></details>
+    <details id="r-changes"><summary>Histórico de reajustes</summary><div id="r-history"></div></details>
+  </section>
   <div class="finance-main-card" id="finance-main-card">
     <div class="finance-main-card-bg"></div>
     <div class="finance-main-ring ring-a"></div>
@@ -664,12 +683,14 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <div class="finance-main-sub">Resumo principal com receitas, despesas e resultado do período.</div>
       <div class="finance-main-pill" id="finance-main-pill">financeiro</div>
     </div>
-    <div class="cb-summary" id="cb-summary"></div>
+    <div class="cb-summary" id="cb-summary"></div><div id="trend130"></div>
   </div>
   <div class="v100-finance-note"><i class="ti ti-info-circle"></i><span><strong>Recebido</strong> considera pagamentos registrados. <strong>Falta receber</strong> mostra o previsto ainda não quitado. <strong>Resultado</strong> desconta as despesas cadastradas, sem incluir valores futuros.</span></div>
   <div id="fn-resumo"></div>
   <div class="v100-finance-filter" id="v100-finance-filter" hidden role="group" aria-label="Filtrar cobranças">
     <button type="button" class="v100-filter active" data-fin-filter="todos" onclick="v100SetFinanceFilter('todos')">Todos</button>
+    <button type="button" class="v100-filter" data-fin-filter="aberto" onclick="v100SetFinanceFilter('aberto')">A receber</button>
+    <button type="button" class="v100-filter" data-fin-filter="pendentes" onclick="v100SetFinanceFilter('pendentes')">Vencidas e de hoje</button>
     <button type="button" class="v100-filter" data-fin-filter="atrasados" onclick="v100SetFinanceFilter('atrasados')">Atrasados</button>
     <button type="button" class="v100-filter" data-fin-filter="hoje" onclick="v100SetFinanceFilter('hoje')">Hoje</button>
     <button type="button" class="v100-filter" data-fin-filter="avencer" onclick="v100SetFinanceFilter('avencer')">A vencer</button>
@@ -683,9 +704,9 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   <div class="sec-hdr">
     <div class="sec-hdr-l">
       <h2>Produção</h2>
-      <p>Marque todas as artes de um cliente de uma só vez — sincroniza com Hoje e Calendário</p>
+      <p>Marque cada data ou conclua as pendências de um cliente em lote.</p>
     </div>
-    <div class="sec-hdr-r">
+    <div class="sec-hdr-r"><button type="button" class="btn prolink" onclick="Pro.open('week')"><i class="ti ti-calendar-week"></i>Linha do tempo</button>
       <div class="pc-view-toggle">
         <button class="pc-vtog active" data-mode="semana" onclick="setPcViewMode('semana')"><i class="ti ti-calendar-week"></i> Semana</button>
         <button class="pc-vtog" data-mode="mes" onclick="setPcViewMode('mes')"><i class="ti ti-calendar-month"></i> Mês</button>
@@ -694,20 +715,20 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   </div>
 
   <!-- Navegação de período -->
-  <div class="pc-week-nav">
+  <div class="tools150"><button id="focus150" data-do150="focus">Modo foco</button><button data-do150="week">Planejar semana</button><button data-do150="heat">Mapa de produtividade</button></div><div class="pc-week-nav">
     <div>
       <div class="pc-week-label" id="pc-week-label">Semana <span>atual</span></div>
       <div style="font-size:13px;color:var(--t2);margin-top:3px" id="pc-week-range">...</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
-      <button class="btn" onclick="pcNav(-1)"><i class="ti ti-chevron-left"></i></button>
-      <button class="btn" id="pc-nav-center" onclick="pcNavCenter()"><i class="ti ti-calendar-today"></i><span>Esta semana</span></button>
-      <button class="btn" onclick="pcNav(1)"><i class="ti ti-chevron-right"></i></button>
+      <button type="button" class="jump124" data-jump="pc" aria-label="Escolher mês da produção" title="Escolher mês da produção"><i class="ti ti-calendar-month"></i></button><button class="btn" aria-label="Período anterior" onclick="pcNav(-1)"><i class="ti ti-chevron-left"></i></button>
+      <button class="btn" id="pc-nav-center" onclick="pcNavCenter()"><i class="ti ti-calendar-event"></i><span>Esta semana</span></button>
+      <button class="btn" aria-label="Período seguinte" onclick="pcNav(1)"><i class="ti ti-chevron-right"></i></button>
     </div>
   </div>
 
   <!-- Progresso geral do período -->
-  <div class="pc-week-progress">
+  <div class="summary124" id="prod124"><div class="pc-week-progress">
     <div style="font-size:13px;color:var(--t2)">
       <strong id="pc-stat-done" style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--text)">0</strong>
       de
@@ -720,14 +741,25 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
     <div id="pc-stat-pct" style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--vl);white-space:nowrap">0%</div>
   </div>
 
-  <div class="v100-production-bar">
+  <div class="stats124" id="pcstats124" role="group" aria-label="Filtrar produção"></div></div>
+  <div class="v100-production-bar" id="pc-tools-bar">
     <div class="v100-filterbar" role="group" aria-label="Filtrar clientes da produção">
       <button type="button" class="v100-filter active" data-pc-filter="todos" onclick="v100SetProductionFilter('todos')">Todos</button>
       <button type="button" class="v100-filter" data-pc-filter="pendentes" onclick="v100SetProductionFilter('pendentes')">Com pendências</button>
       <button type="button" class="v100-filter" data-pc-filter="atrasados" onclick="v100SetProductionFilter('atrasados')">Atrasados</button>
       <button type="button" class="v100-filter" data-pc-filter="concluidos" onclick="v100SetProductionFilter('concluidos')">Concluídos</button>
     </div>
-    <label class="v100-production-search"><i class="ti ti-search"></i><input id="v100-pc-search" placeholder="Buscar cliente..." aria-label="Buscar cliente da produção" oninput="v100ProductionSearch(this.value)"></label>
+    <div class="pc-tools">
+    <label class="v100-production-search"><i class="ti ti-search"></i><input id="v100-pc-search" placeholder="Buscar cliente..." aria-label="Buscar cliente da produção" oninput="v100ProductionSearch(this.value)" type="search" aria-keyshortcuts="/" title="Buscar cliente (/)"></label>
+    <select id="pc-order" aria-label="Ordenar produção">
+      <option value="original">Ordem padrão</option>
+      <option value="late">Atraso mais antigo</option>
+      <option value="pending">Mais pendências</option>
+      <option value="name">Nome A–Z</option>
+    </select>
+    <button type="button" id="pc-compact" aria-pressed="false" aria-label="Modo compacto" title="Modo compacto"><i class="ti ti-list"></i><span>Compacto</span></button>
+    <button type="button" id="pc-reset" aria-label="Limpar busca e filtros" title="Limpar busca e filtros"><i class="ti ti-filter-off"></i></button>
+    </div>
   </div>
   <div class="v100-production-hint" id="v100-production-hint" aria-live="polite"></div>
   <!-- Cards dos clientes -->
@@ -742,7 +774,7 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <h2>Tarefas Pendentes</h2>
       <p>Todas as tarefas não concluídas — marque como feito para remover da lista</p>
     </div>
-    <div class="sec-hdr-r">
+    <div class="sec-hdr-r"><button type="button" class="btn prolink" onclick="Pro.open('tasks')"><i class="ti ti-list-check"></i>Organizar</button>
       <button class="btn" onclick="loadTarefasPendentes()" data-tip="Atualizar lista">
         <i class="ti ti-refresh"></i>
       </button>
@@ -782,6 +814,8 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
     <button type="button" class="v100-filter" data-tp-filter="concluidas" onclick="v100SetTaskFilter('concluidas',this)">Concluídas</button>
     <span class="v100-filter-context">Use Editar para mudar a data, o cliente ou a prioridade.</span>
   </div>
+  
+  <div class="tasktools130"><label class="find130"><i class="ti ti-search"></i><input id="task-query" type="search" placeholder="Buscar tarefa ou cliente…" aria-label="Buscar tarefa ou cliente"></label><select id="task-level" aria-label="Filtrar prioridade"><option value="">Todas as prioridades</option><option value="alta">Alta</option><option value="normal">Normal</option><option value="baixa">Baixa</option></select><button id="task-clear130">Limpar</button></div>
   <div id="v100-done-list" hidden></div>
   <div id="tp-list">
     <div class="tp-loading"><i class="ti ti-loader-2"></i> Carregando tarefas...</div>
@@ -795,12 +829,13 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
       <h2>Demandas</h2>
       <p>Do briefing à postagem — arraste o cartão ou use as setas</p>
     </div>
-    <div class="sec-hdr-r">
+    <div class="sec-hdr-r"><button type="button" class="btn prolink" onclick="Pro.open('studio')"><i class="ti ti-photo"></i>Artes</button>
       <button class="btn btn-primary" onclick="v61OpenDem()"><i class="ti ti-plus"></i> Nova demanda</button>
     </div>
   </div>
-  <div class="kb-bar"><select class="finput" id="kb-filtro" onchange="v61Filtro(this.value)"></select></div>
-  <div class="kb" id="kb"></div>
+  <div class="kb-bar"><label class="find130"><i class="ti ti-search"></i><input type="search" id="kb-query" placeholder="Buscar demanda…" aria-label="Buscar demanda"></label>
+<select id="kb-limit" class="finput" aria-label="Filtrar prazo"><option value="all">Todos os prazos</option><option value="late">Atrasadas</option><option value="today">Para hoje</option><option value="none">Sem data</option></select><select class="finput" id="kb-filtro" onchange="v61Filtro(this.value)"></select></div>
+  <div id="board130"><span id="kb-count130"></span><div id="kb-bar130"></div><button id="kb-clear130">Limpar filtros</button></div><div class="kb" id="kb"></div>
 </div>
 
 </main>
@@ -865,14 +900,14 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
 
 
 <!-- DAY DETAIL MODAL -->
-<div class="daymod-bg" id="daymod-bg">
+<div class="daymod-bg" id="daymod-bg" role="dialog" aria-modal="true" aria-labelledby="daymod-date">
   <div class="daymod-box">
     <div class="daymod-hdr">
       <div>
         <div class="daymod-date" id="daymod-date">Segunda-feira</div>
         <div class="daymod-sub" id="daymod-sub">0 publicações</div>
       </div>
-      <button class="daymod-x" onclick="closeDayModal()"><i class="ti ti-x"></i></button>
+      <button class="daymod-x" aria-label="Fechar dia" onclick="closeDayModal()"><i class="ti ti-x"></i></button>
     </div>
     <div class="daymod-tasks" id="daymod-tasks"></div>
     <div class="daymod-tarefas-sec">
@@ -1220,12 +1255,97 @@ CREATE POLICY "user_owns_configuracoes" ON configuracoes FOR ALL USING (auth.uid
   </div>
 </div>
 
-  <script src="js/core.js?v=114"></script>
-  <script src="js/ui-atalhos.js?v=110"></script>
-  <script src="js/kanban-briefing.js?v=110"></script>
-  <script src="js/financeiro-despesas.js?v=110"></script>
-  <script src="js/aprovacao-avisos.js?v=113"></script>
-  <script src="js/sync-produtividade.js?v=113"></script>
-  <script src="js/v100.js?v=110"></script>
-  <script src="js/v109.js?v=113"></script>
+<dialog id="hub130" aria-labelledby="h-title">
+ <div class="h-top"><div><span class="eyebrow130">Dagner Gestão · V160</span><h2 id="h-title">Configurações</h2></div><button aria-label="Fechar" data-do="close"><i class="ti ti-x"></i></button></div>
+ <div class="h-tabs" role="group" aria-label="Central">
+  <button data-pane="prefs">Preferências</button><button data-pane="inbox">Avisos</button><button data-pane="copies">Backups</button>
+ </div>
+ <div class="h-body">
+  <section data-view130="prefs">
+   <h3>Painel de hoje</h3>
+   <label><span>Mostrar gráfico de entregas</span><input type="checkbox" data-pref="work"></label>
+   <label><span>Mostrar recebimentos</span><input type="checkbox" data-pref="cash"></label>
+   <label><span>Mostrar clientes em atenção</span><input type="checkbox" data-pref="care"></label>
+   <h3>Aparência e navegação</h3>
+   <label><span>Reduzir movimentos</span><input type="checkbox" data-pref="motion"></label>
+   <label><span>Produção compacta</span><input type="checkbox" data-pref="compact"></label>
+   <h3>Conta e integrações</h3>
+   <div class="h-links"><button data-do="pix"><i class="ti ti-qrcode"></i> Minha chave PIX</button><button data-do="rel"><i class="ti ti-link"></i> RelatPost</button><button data-do="sync"><i class="ti ti-refresh"></i> Sincronização</button><button data-do="alerts"><i class="ti ti-bell"></i> Avisos</button></div>
+   <p id="live130">Conecte-se para sincronizar.</p>
+  </section>
+  <section data-view130="inbox" hidden>
+   <div class="h-links"><button data-do="current">Atuais</button><button data-do="history">Histórico</button><button data-do="read">Marcar lidos</button></div>
+   <div id="notice130"></div>
+  </section>
+  <section data-view130="copies" hidden>
+   <label><span>Cópia diária neste navegador</span><input type="checkbox" data-pref="auto"></label>
+   <p>Até sete dias de cópias por conta, após a sincronização com o app aberto. A cópia de hoje é atualizada ao salvar novamente. Baixe o JSON para guardar fora do navegador.</p>
+   <div class="h-links"><button data-do="snapshot">Salvar agora</button><button data-do="export">Exportar JSON</button><button data-do="import">Importar JSON</button></div>
+   <button type="button" class="btn prolink" onclick="Pro.open('safety')"><i class="ti ti-shield"></i>Proteção e lixeira</button><button class="btn prolink" data-c160="history">Cópias na nuvem</button><h3>Histórico local</h3><div id="copies130"></div>
+  </section>
+ </div>
+</dialog>
+
+<dialog id="jump124" aria-labelledby="jtitle124">
+<div class="jhead"><h2 id="jtitle124">Escolher mês</h2><button aria-label="Fechar" data-j="close"><i class="ti ti-x"></i></button></div>
+<div class="jyear"><button aria-label="Ano anterior" data-j="-1"><i class="ti ti-chevron-left"></i></button><strong aria-live="polite"></strong><button aria-label="Ano seguinte" data-j="1"><i class="ti ti-chevron-right"></i></button></div>
+<div class="jmonths"></div><button data-j="now">Ir ao mês atual</button>
+</dialog>
+<dialog id="sync122" aria-labelledby="sync-title122">
+<form method="dialog"><button aria-label="Fechar"><i class="ti ti-x"></i></button></form>
+<h2 id="sync-title122"><i class="ti ti-refresh"></i> Sincronização</h2>
+<p role="status"></p><ul></ul><small></small>
+<div>Última atualização completa<time></time></div>
+<section id="cloud160"></section><button id="retry122" type="button"><i class="ti ti-refresh"></i> Atualizar agora</button>
+</dialog>
+<dialog id="sheet121" aria-labelledby="sheet-name">
+  <div class="s-top121">
+    <div class="s-identity"><span id="s-logo"></span><div><h2 id="sheet-name"></h2><div id="s-contact"></div></div></div>
+    <button type="button" data-op="close" aria-label="Fechar ficha"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="s-toolbar">
+    <div class="s-pages" role="group" aria-label="Seções da ficha">
+      <button data-view="agenda">Produção</button><button data-view="finance">Financeiro</button><button data-view="brief">Briefing</button>
+    </div>
+    <div id="s-month"><button data-op="prev" aria-label="Mês anterior"><i class="ti ti-chevron-left"></i></button><button data-op="today" title="Voltar ao mês atual" id="s-label"></button><button data-op="next" aria-label="Próximo mês"><i class="ti ti-chevron-right"></i></button></div>
+  </div>
+  <div id="s-content" tabindex="-1"></div>
+  <div class="s-foot"><button data-op="edit"><i class="ti ti-pencil"></i> Editar cliente</button><button data-op="new" class="s-accent"><i class="ti ti-plus"></i> Nova demanda</button></div>
+</dialog>
+<script src="js/ledger.js?v=160"></script>
+<script src="js/shared.js?v=160"></script>
+<script src="js/core.js?v=160"></script>
+<script src="js/sync.js?v=160"></script>
+<script src="js/tasks.js?v=160"></script>
+<script src="js/client-store.js?v=160"></script>
+<script src="js/deliveries.js?v=160"></script>
+<script src="js/today.js?v=160"></script>
+<script src="js/calendar.js?v=160"></script>
+<script src="js/clients.js?v=160"></script>
+<script src="js/production.js?v=160"></script>
+<script src="js/navigation.js?v=160"></script>
+<script src="js/exports.js?v=160"></script>
+<script src="js/backup.js?v=160"></script>
+<script src="js/interface.js?v=160"></script>
+<script src="js/receipts.js?v=160"></script>
+<script src="js/seasonal.js?v=160"></script>
+<script src="js/billing.js?v=160"></script>
+<script src="js/shortcuts.js?v=160"></script>
+<script src="js/board.js?v=160"></script>
+<script src="js/expenses.js?v=160"></script>
+<script src="js/approvals.js?v=160"></script>
+<script src="js/productivity.js?v=160"></script>
+<script src="js/filters.js?v=160"></script>
+<script src="js/time-payments.js?v=160"></script>
+<script src="js/motion.js?v=160"></script>
+<script src="js/keyboard.js?v=160"></script>
+<script src="js/reports.js?v=160"></script>
+<script src="js/profile.js?v=160"></script>
+<script src="js/dashboard.js?v=160"></script>
+<script src="js/periods.js?v=160"></script>
+<script src="js/vault.js?v=160"></script>
+<script src="js/hub.js?v=160"></script>
+<script src="js/live.js?v=160"></script>
+<script src="js/pro.js?v=160"></script>
+<script src="js/studio150.js?v=160"></script><script src="js/design150.js?v=160"></script><script src="js/cloud160.js?v=160"></script><script src="js/start.js?v=160"></script>
 </body></html>

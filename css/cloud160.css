@@ -1,0 +1,21 @@
+html body #sync122{overflow-y:auto;max-height:90dvh}
+#sync-dot.warn160{color:#efb437;box-shadow:0 0 0 1px #efb43777}
+#sync122 #cloud160{border-top:1px solid #363636;padding-top:10px;margin-top:14px;overflow-wrap:anywhere}
+#sync122 #cloud160>div{display:flex;justify-content:space-between;gap:12px;margin:8px 0;font-size:12px}
+#sync122 #cloud160 b{text-align:right;color:#eee}
+#sync122 #cloud160 strong,#sync122 #cloud160>div:first-child b,#vault160 .vtop small{color:#efb437}
+html body #vault160{margin:auto;background:#151515;color:#fafafa;border:1px solid #393939;padding:0;border-radius:21px;width:min(630px,94vw);max-height:90dvh;overflow:auto;box-shadow:0 20px 80px #0009;text-align:left;font:500 14px/1.5 Inter,sans-serif;overflow-wrap:anywhere;color-scheme:dark}
+#vault160::backdrop{background:#000a;backdrop-filter:blur(7px)}
+#vault160 .vtop,#vault160 .vrow{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#vault160 .vtop{background:#181818;padding:18px 20px;border-bottom:1px solid #333;position:sticky;top:0;z-index:1}
+#vault160 h2{font-size:20px;margin:4px 0 0}
+#vault160 small{display:block;font-size:11px;color:#bbb}
+#vault160 .vbody{padding:18px 20px}
+#vault160 section{padding:12px;background:#202020;border:1px solid #323232;margin:10px 0;border-radius:14px}
+#vault160 pre{white-space:pre-wrap;max-height:32dvh;overflow:auto;color:#ddd;font:13px/1.6 monospace;margin:10px 0}
+#vault160 p{color:#ccc;margin:10px 0}
+#vault160 select,#vault160 input{width:100%;background:#101010;border-radius:10px;padding:12px;margin:8px 0;border:1px solid #444;color:white}
+#vault160 button,#sync122 #cloud160 button{border-radius:11px;padding:9px 12px;background:#272727;color:#f3f3f3;border:1px solid #444;cursor:pointer;margin:4px 3px 4px 0;font:650 12px/1.4 Inter,sans-serif;min-height:40px;flex-shrink:0;max-width:100%}
+#vault160 button:hover,#vault160 button:focus-visible,#sync122 #cloud160 button:hover,#cloud160 button[data-c160=copy][data-c160],#vault160 button[data-c160=copy]{background:#efb437!important;color:#141414!important;border-color:#efb437!important}
+#vault160 button[data-c160=discard]{color:#ff998a}
+@media(max-width:480px){#vault160 .vbody,#vault160 .vtop{padding:14px}#vault160 .vrow{flex-wrap:wrap}#sync122 #cloud160 button{width:100%}}
