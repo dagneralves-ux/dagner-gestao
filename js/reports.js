@@ -102,7 +102,7 @@ function chart(m){
   const root=$('r-chart');
   root.innerHTML=m.rows.map((r,i)=>{
     const text=label(r.k)+' • Receitas '+money(r.income)+' • Despesas '+money(r.cost);
-    return '<button type="button" aria-label="'+text+'" title="'+text+'" data-month="'+i+'"><span><i style="height:'+Math.max(0,r.income/max*100)+'%"></i><i style="height:'+Math.max(0,r.cost/max*100)+'%"></i></span>'+MESES[Number(r.k.slice(5))-1].slice(0,3)+'</button>';
+    return '<button type="button" aria-label="'+text+'" title="'+text+'" data-month="'+i+'" style="--i:'+i+'"><span><i style="height:'+Math.max(0,r.income/max*100)+'%"></i><i style="height:'+Math.max(0,r.cost/max*100)+'%"></i></span>'+MESES[Number(r.k.slice(5))-1].slice(0,3)+'</button>';
   }).join('');
   function show(i){
     const r=m.rows[i];
@@ -165,7 +165,7 @@ $('r-csv').title='Baixar demonstrativo dos 12 meses';
 $('r-pdf').onclick=async()=>{
  const m=model;
  try{
-  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),logo=await reciboLogoDataUrl();
+  await window.pdf210Ready();const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),logo=await reciboLogoDataUrl();
   const ink=[24,24,24],gold=[240,175,50];
   function text(s,x,y,size=10,bold=false,color=ink,opts={}){
     pdf.setFont('helvetica',bold?'bold':'normal');pdf.setTextColor(...color);pdf.setFontSize(size);pdf.text(String(s),x,y,opts);

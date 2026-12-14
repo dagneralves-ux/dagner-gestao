@@ -204,6 +204,7 @@ function reciboLogoDataUrl() {
 }
 
 async function buildReciboDoc() {
+    await window.pdf210Ready();
     if (!window.jspdf || !window.jspdf.jsPDF) {
       throw new Error('Biblioteca jsPDF não carregou. Verifique sua conexão com a internet e recarregue a página.');
     }

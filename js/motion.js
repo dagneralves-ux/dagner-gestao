@@ -32,11 +32,13 @@
     if(!page) return;
     // A V119 restaura a posição de cada seção antes da animação.
     if(document.documentElement.hasAttribute('data-still') || reduced.matches || !page.animate) return;
+    if(window.DS203?.navigate(page,tabs[next],dir))return;
     const motion = {duration:340,easing:'cubic-bezier(.2,.78,.24,1)',fill:'backwards'};
     tabs[next].querySelector('i')?.animate([{transform:'scale(.8)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],motion);
     const heading=page.querySelector('.studio-mark,.studio-day i');
     heading?.animate([{rotate:(-dir*15)+'deg',scale:.8},{rotate:'0deg',scale:1}],motion);
     [...page.children].filter(el=>el.offsetHeight).slice(0,9).forEach((el,i)=>{
+      if(window.DS202?.enter(el,dir*13,6,Math.min(i,4)*.029))return;
       el.animate([{opacity:0,translate:(dir*16)+'px 5px'},{opacity:1,translate:'0 0'}],{...motion,delay:Math.min(i,4)*25});
     });
   };

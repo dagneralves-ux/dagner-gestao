@@ -373,7 +373,7 @@ async function protectClient(){
  if(!current(s)||!await run(s)||pending(s))throw Error(s?.error||'Conclua a sincronização antes da exclusão definitiva.');
  await rpc(s,'copy',{kind:'antes'});schedule();
 }
-return {protectClient,task,run,queue,delivery,touch,report:()=>report(state),ready:()=>current(state)&&state.ready&&!state.conflicts.length&&!state.error,
+return {info210:()=>current(state)?{queue:pending(state),conflicts:state.conflicts.length,backup:state.remote?.last?.at}:null,protectClient,task,run,queue,delivery,touch,report:()=>report(state),ready:()=>current(state)&&state.ready&&!state.conflicts.length&&!state.error,
  routine:async(client,day,title)=>rpc(state,'routine',{client,day,title}),
  has:k=>current(state)&&state.queue.some(x=>x.key===k)};
 })();

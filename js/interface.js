@@ -89,7 +89,7 @@ function toast(msg,type='inf'){
   const cls={ok:'tok',err:'terr',inf:'tinf'};
   const div=document.createElement('div'); div.className=`toast ${cls[type]||'tinf'}`;
   div.innerHTML=`<i class="ti ${icons[type]}"></i><span>${esc(msg)}</span>`;
-  wrap.appendChild(div);
+  wrap.appendChild(div);if(type==='ok')window.DS202?.badge(div);
   setTimeout(()=>{div.style.transition='opacity .3s';div.style.opacity='0';setTimeout(()=>div.remove(),320);},3500);
 }
 

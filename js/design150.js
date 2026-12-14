@@ -23,6 +23,7 @@
    const box=target.tagName==='DIALOG'?target:target.firstElementChild;if(!box)continue;
    const r=box.getBoundingClientRect(),o=origin.r;
    const dx=(o.x+o.width/2-r.x-r.width/2)*.28,dy=(o.y+o.height/2-r.y-r.height/2)*.28;
+   if(window.DS203?.expand(box,o)||window.DS202?.enter(box,dx,dy))continue;
    box.animate([{opacity:.18,translate:dx+'px '+dy+'px',scale:.87},{opacity:1,translate:'0 0',scale:1}],{duration:290,easing:'cubic-bezier(.16,.81,.32,1)'});
   }
  });

@@ -80,7 +80,7 @@ function publicPage(){
   document.documentElement.setAttribute('data-aprovar','1');
   try{ document.title='Aprovação de arte · Dagner Design'; }catch(e){}
   var st=document.createElement('style');
-  st.textContent='html[data-aprovar] body>*:not(#apr-page):not(#apr-lb){display:none!important}#apr-page{position:fixed;inset:0;z-index:2147483000;background:#f4f4f6;color:#1b1c1f;overflow:auto;font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}'
+  st.textContent='html[data-aprovar] body>*:not(#apr-page):not(#apr-lb):not(.ds202){display:none!important}#apr-page{position:fixed;inset:0;z-index:2147483000;background:#f4f4f6;color:#1b1c1f;overflow:auto;font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}'
    +'#apr-page .w{max-width:560px;margin:0 auto;padding:18px 16px 56px}'
    +'#apr-page .hd{display:flex;align-items:center;gap:12px;margin-bottom:20px}#apr-page .hd img{width:auto;height:46px;max-width:150px;border-radius:0;margin:0;background:transparent;border:0}'
    +'#apr-page .hd b{display:block;font-size:15px}#apr-page .hd span{font-size:12.5px;color:#6a6f7a}'
@@ -161,6 +161,17 @@ function publicPage(){
     pg.innerHTML=html; pg.scrollTop=0;
     var car=el('ap-car'); if(car){ car.addEventListener('scroll',function(){ var i=Math.round(car.scrollLeft/car.clientWidth); el('ap-cn').textContent=(i+1)+'/'+imgs.length; var s=el('ap-dt').children; for(var k=0;k<s.length;k++) s[k].className=k===i?'on':''; }); }
     [].forEach.call(pg.querySelectorAll('.im img'),function(im){ im.onclick=function(){ lb.querySelector('img').src=im.src; lb.classList.add('on'); }; });
+    if(el('ap-c')&&imgs.length){
+      const mark=document.createElement('button');mark.className='ap-mark202';mark.type='button';mark.textContent='Marcar ajuste na imagem';el('ap-c').before(mark);
+      mark.onclick=()=>{
+        const index=car?Math.min(imgs.length-1,Math.max(0,Math.round(car.scrollLeft/car.clientWidth))):0;
+        window.DS202.review(imgs[index],'',(coords,note,details)=>{
+          const field=el('ap-c');field.value+=(field.value?'\n':'')+coords.map((pos,i)=>'[Arte '+(index+1)+' · '+pos+'] '+details[i]+' · '+note).join('\n');
+          field.dispatchEvent(new Event('input'));field.focus()
+        })
+      }
+    }
+    if(!el('ap-ok')&&d.status==='aprovado')window.DS202?.badge(pg.querySelector('.ck'));
     var rd=el('ap-redo'); if(rd) rd.onclick=function(){
       var ts=getRespTs(d,token);
       if(ts>0 && (Date.now()-ts>REDO_WINDOW_MS)){ draw(); return; }

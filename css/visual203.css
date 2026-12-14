@@ -1,0 +1,115 @@
+/* V203 */
+html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner{
+ --dial:clamp(108px,11vw,156px);
+ isolation:isolate;position:relative!important;overflow:hidden!important;
+ padding:25px 28px!important;min-height:220px!important;
+ background:radial-gradient(ellipse at 15% -30%,#ffe7a4,transparent 66%),linear-gradient(118deg,#ffca58,#f1b433 62%,#c48719)!important;
+ box-shadow:inset 0 1px 1px #fff7,inset 0 -1px 1px #0003!important;border:0!important;
+ &::before,&::after{display:none!important}
+ & .waves203{position:absolute;inset:0;width:100%;height:100%;color:#542e0055;z-index:-1;pointer-events:none}
+ & .hoje-banner-row{position:static!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+ & .hoje-banner-info{flex:1;min-width:0!important;position:static!important}
+ & :is(.studio-day,.studio-day i,#hoje-greeting,#hoje-date,.hoje-progress-txt,.hoje-progress-txt span){color:#1b1408!important;text-shadow:none!important}
+ & #hoje-greeting{font-size:clamp(28px,2.55vw,42px)!important;letter-spacing:-.055em!important;font-weight:780!important;line-height:1.13!important;-webkit-text-fill-color:#1b1408!important}
+ & #hoje-date{font-size:13px!important;font-weight:550!important;margin-top:6px!important}
+ & .studio-day{font-size:10px!important;margin:0 0 14px!important;letter-spacing:.16em!important}
+ & .ds-wave{filter:drop-shadow(1px 1px 1px #6e39007d)}
+ & .hoje-progress-row{margin-top:13px!important;gap:9px!important;flex-wrap:wrap}
+ & .hoje-progress-bar{background:#38230033!important;width:95px!important;flex:none!important;height:5px!important}
+ & #hoje-fill{background:#201908!important;box-shadow:none!important}
+ & .hoje-progress-txt{font-weight:600!important;font-size:12px!important}
+ & #hoje-ring-wrap.visible{display:grid!important;place-items:center;position:relative!important;flex:0 0 var(--dial)!important;width:var(--dial)!important;height:var(--dial)!important;aspect-ratio:1;overflow:visible!important;background:radial-gradient(circle at 30% 16%,#3b352b,#161513 60%,#0f0e0d)!important;box-shadow:0 13px 22px #4e2b0059,0 3px 0 #0b0b09,0 0 0 5px #ffdf923d,inset 0 1px 2px #fff5!important}
+ & #hoje-ring-wrap:not(.visible){display:none!important}
+ & .ticks203{width:100%;height:100%;position:absolute;inset:0;color:#efbb5c}
+ & #hoje-ring-wrap .hoje-ring-svg{position:absolute!important;inset:10%!important;width:80%!important;height:80%!important;max-width:none!important}
+ & #hoje-ring-fill{stroke:#ffca57!important;stroke-width:3.7!important}
+ & .hoje-ring-bg{stroke:#ffffff20!important;stroke-width:3.7!important}
+ & #hoje-ring-pct{position:absolute!important;inset:0!important;transform:none!important;display:flex!important;flex-direction:column;justify-content:center!important;align-items:center!important;font-size:calc(var(--dial)*.19)!important;color:#fff!important;letter-spacing:-.05em!important;line-height:1!important}
+ & .hoje-ring-lbl{color:#f4c76d!important;letter-spacing:.09em!important;font-size:max(8px,calc(var(--dial)*.074))!important;margin-top:5px!important}
+ & .quick203{display:flex;flex-wrap:wrap;margin-top:18px;gap:6px}
+ & .quick203 button{display:inline-flex;gap:6px;align-items:center;font:700 12px Inter,sans-serif;white-space:nowrap;background:#ffefc584!important;color:#15130e!important;border:1px solid #2a1b0019!important;border-radius:11px!important;min-height:36px;padding:0 11px;cursor:pointer;transition:background .2s,translate .2s}
+ & .quick203 button:first-child,& .quick203 button:hover{background:#171512!important;color:#ffcb62!important}
+ & .quick203 button i{color:inherit!important;font-size:16px}
+ & .quick203 button:focus-visible{outline-color:#24190c!important}
+}
+html[data-theme] body#ds116 #sec-hoje #v100-focus-grid .v100-focus-tile{
+ background:linear-gradient(142deg,#252421,#191919)!important;border:1px solid #ffffff14!important;position:relative;
+ & strong{font-size:clamp(25px,2.5vw,35px)!important;letter-spacing:-.05em!important}
+ & .v100-focus-label i{font-size:16px!important;color:#efb743!important}
+ &[data-tone=urgent]{border-color:#dc865666!important}
+ &:hover{border-color:#eab341a6!important}
+}
+html[data-theme] body#ds116>header .hdr nav.tabs .tab.active{
+ background:linear-gradient(125deg,#ffcf68,#e4a52b)!important;color:#16110a!important;box-shadow:0 4px 12px #e4a12822!important;
+ & :is(i,svg,span:not(.tab-badge)){color:#16110a!important}
+ & .tab-badge{color:#ffce6b!important;background:#201b11!important;outline:1px solid #ffcf68}
+}
+html[data-theme] body#ds116 main .section.active :is(.sec-hdr,.cal-nav){
+ background:linear-gradient(102deg,#2f2516,#181715 54%,#151515)!important;
+ box-shadow:inset 3px 0 0 #eeb23c,inset 0 1px #ffffff0c!important
+}
+html[data-theme] body#ds116 main .section.active .studio-title .studio-mark{background:#f1b53d!important;color:#171310!important}
+html[data-theme] body#ds116 #loading-overlay{background:#0a0a0a!important}
+.brand203{display:grid;justify-items:center;gap:17px;color:white;font-size:14px;letter-spacing:.15em;font-weight:750}
+.brand203 img{width:86px;height:86px;border-radius:25%;box-shadow:0 10px 50px #f6af2626}
+.brand203 b{color:#f5bc4d}
+html[data-theme] body#ds116 #loading-overlay #loading-msg{color:#cbc6bb!important}
+@media(min-width:1100px){
+ html[data-theme] body#ds116>header,html[data-theme] body#ds116>header :is(.hdr,.logo,.tabs,.hdr-actions,.tab),html[data-theme] body#ds116 main{transition:width .36s cubic-bezier(.2,.77,.24,1),margin-left .36s cubic-bezier(.2,.77,.24,1),padding-left .36s cubic-bezier(.2,.77,.24,1),background-color .22s!important}
+}
+@media(max-width:1250px) and (min-width:901px){
+ html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner{padding:22px!important;--dial:105px}
+}
+@media(max-width:640px){
+ html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner{
+ --dial:clamp(78px,22vw,104px);padding:18px!important;min-height:185px!important;
+ & .hoje-banner-info{width:100%!important}
+ & #hoje-greeting{font-size:clamp(21px,6.2vw,29px)!important}
+ & .ds-greeting-line,& #hoje-date{max-width:calc(100% - var(--dial) - 6px)!important}
+ & #hoje-date{font-size:11px!important}
+ & #hoje-ring-wrap.visible{position:absolute!important;right:18px!important;top:17px!important}
+ & .studio-day{margin-bottom:10px!important;font-size:9px!important}
+ & .hoje-progress-bar{display:none!important}
+ & .hoje-progress-row{margin-top:7px!important}
+ & .quick203{width:100%;margin-top:16px;gap:5px}
+ & .quick203 button{flex:1 1 auto;justify-content:center;gap:4px;font-size:11px;padding:0 6px!important}
+ & .quick203 button i{font-size:14px}
+ }
+}
+@media(max-width:365px){html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner .quick203 button i{display:none}}
+@keyframes brand203{0%{transform:scale(.65) rotate(-12deg);opacity:0}60%{transform:scale(1.07) rotate(2deg)}100%{transform:none;opacity:1}}
+@keyframes bars203{from{scale:1 0}to{scale:1 1}}
+@keyframes ink203{from{stroke-dashoffset:94}to{stroke-dashoffset:0}}
+@keyframes slide203{from{transform:translateX(-12px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still]) .brand203 img{animation:brand203 .75s ease both!important}
+ html:not([data-still]) #ds116 .section.active :is(.plot123,#r-chart) button span i{transform-origin:center bottom;animation:bars203 .62s cubic-bezier(.15,.8,.25,1) calc(var(--i,0)*50ms) backwards!important}
+ html:not([data-still]) #ds116 :is(.tab:hover,.tab.active,.section.active .studio-title) .icon150 svg path{stroke-dasharray:94;animation:ink203 .67s ease-out both!important}
+ html:not([data-still])[data-rail=open] #ds116 nav.tabs .tab span:not(.tab-badge){animation:slide203 .34s ease-out .08s backwards!important}
+}
+html[data-still] body#ds116>header,html[data-still] body#ds116>header .hdr *,html[data-still] body#ds116 main{transition:none!important}
+#ds116 #loading-overlay>.brand203:first-child{display:grid!important;box-shadow:none!important}
+#ds116 nav.tabs{touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:reduce){html[data-theme] body#ds116>header,html[data-theme] body#ds116>header .hdr *,html[data-theme] body#ds116 main{transition:none!important}}
+html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner .hoje-banner-row{flex-wrap:nowrap!important}
+html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner .hoje-banner-info{flex:1 1 0%!important;min-width:0!important}
+@media(min-width:641px){
+ #ds116 main #sec-hoje #hoje-banner{container-type:inline-size}
+ @container(max-width:510px){
+ html[data-theme] body#ds116 main #sec-hoje #hoje-banner.hoje-banner{
+ & .hoje-banner-row{--dial:105px}
+ & .quick203 button{font-size:11px;padding:0 8px}
+ & .quick203 button i{display:none}
+ & .ds-greeting-line{flex-wrap:wrap!important}
+ & #hoje-greeting{font-size:25px!important}
+ }
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still]) #ds116 #sec-hoje #hoje-banner .quick203 button:hover{translate:0 -2px}
+ html:not([data-still]) #ds116 #sec-hoje #hoje-banner .quick203 button:active{translate:0 1px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still]) #ds116 #auth-screen .ds-auth-logo{animation:brand203 .68s ease-out both!important}
+ html:not([data-still]) #ds116 #auth-screen>div{animation:slide203 .38s ease-out both!important}
+}

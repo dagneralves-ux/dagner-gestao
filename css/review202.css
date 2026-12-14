@@ -1,0 +1,25 @@
+dialog.ds202{color-scheme:dark;box-sizing:border-box;width:min(900px,96vw);max-width:none;max-height:94dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;background:#131314;color:#fafafa;border:1px solid #414141;border-radius:20px;box-shadow:0 28px 100px #000b;font:14px/1.5 Inter,Arial,sans-serif}
+.ds202::backdrop{background:#050505ca;backdrop-filter:blur(8px)}
+.ds202 header,.ds202 .tools202,.ds202 label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ds202 header{position:sticky;top:0;z-index:3;background:#181818;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #313131}
+.ds202 small{color:#efb643;letter-spacing:1.5px;font-weight:700;font-size:10px}
+.ds202 h2{font-size:19px;margin:3px 0}
+.ds202 section{padding:16px;display:block}
+.ds202 :is(button,input,select),button.ap-mark202{border-radius:10px;font:600 13px Inter,Arial,sans-serif;background:#242425;color:white;border:1px solid #393939;padding:9px 12px;min-height:40px;max-width:100%;width:auto;cursor:pointer;accent-color:#ebb439}
+.ds202 input[type=color]{padding:4px;width:42px}
+.ds202 input[type=range]{padding:0;min-height:32px;width:108px}
+.ds202 :is(button:hover,button[aria-pressed=true]){border-color:#eab742;color:#eab742}
+.ds202 button.gold,.ds202 button.gold:hover,button.ap-mark202{color:#141414;background:#efb743;border-color:#efb743}
+.ds202 .viewport{height:48vh;height:48dvh;overflow:auto;background:#090909;border-radius:12px;display:flex;margin:14px 0;position:relative;overscroll-behavior:contain}
+.ds202 .paper{position:relative;margin:auto;flex:none;overflow:hidden}
+.ds202 .paper>img,.ds202 .draw202{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;background:#111;-webkit-user-drag:none}
+.ds202 .draw202{background:transparent;touch-action:none}
+.ds202 .paper>i{position:absolute;left:50%;height:100%;border-left:2px solid #ffc548}
+.ds202 .mask202{position:absolute;inset:0;pointer-events:none;box-shadow:0 0 0 100vmax #000a;display:flex;align-items:end;justify-content:end;padding:0 3% 3%;overflow:hidden;color:#fffd;text-shadow:0 1px 4px black;font-weight:bold;white-space:nowrap}
+.ds202 .bottom202 input,.ds202 .split input{flex:1;min-width:135px}
+.ds202 p{margin:12px 0;color:#c9c9cd;font:13px/1.5 Inter,Arial,sans-serif}
+.ds202 .grid202{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:600px;margin:auto}
+.ds202 .grid202 button{padding:0;aspect-ratio:3/4;overflow:hidden;border:0;border-radius:2px}
+.ds202 .grid202 img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.ds202 section,.ds202 header{padding:10px}.ds202 .viewport{height:39dvh}.ds202 .tools202{gap:5px}.ds202 button,.ds202 select{padding:8px}.ds202 h2{font-size:16px}.ds202 .bottom202 button{flex:auto}}
+.ds202 .mask202{box-shadow:0 0 0 100vmax #000a!important;outline:1px solid #fffb}.ds202 .draw202{user-select:none;-webkit-user-select:none}.ds202 .viewport{touch-action:pan-x pan-y}.ds202 button:focus-visible{outline:2px solid #eab742;outline-offset:2px}

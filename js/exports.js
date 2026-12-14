@@ -22,6 +22,7 @@ function wppSemana(){
 
 /* ── PDF ── */
 async function exportPDF(){
+  try{await window.pdf210Ready()}catch(e){toast(e.message,'err');return}
   if(!window.jspdf){toast('jsPDF carregando.','err');return;}
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});

@@ -1,7 +1,7 @@
-/* Service worker — DS Gestão V201. Dados ficam no Supabase (nunca em cache aqui). */
-const VERSION = 'ds-v201-20261212';
+/* Service worker — DS Gestão V211. Dados ficam no Supabase (nunca em cache aqui). */
+const VERSION = 'ds-v211-20261214';
 const CORE = [
-  './',
+  './','css/rail211.css','js/main210.js','css/v210.css','css/visual203.css','js/visual203.js','css/review202.css','js/experience202.js','libs/motion202.js','libs/konva.min.js','libs/lottie_light.min.js',
   'index.html',
   'manifest.json?v=115',
   'icons/linhas.svg',

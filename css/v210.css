@@ -1,0 +1,46 @@
+:root,:host{--gold210:#efb544;--edge210:#363634;--surface210:#191919;--radius210:16px;--ease210:cubic-bezier(.2,.8,.2,1)}
+#ds116 :is(dialog,.modal-bg .modal,.daymod-bg .daymod),.social-body dialog{border-radius:var(--radius210)!important;border-color:var(--edge210)!important;overscroll-behavior:contain}
+#ds116 :is(dialog,.modal-bg,.daymod-bg) :is(input,textarea,select):focus-visible,.social-body :is(input,textarea,select):focus-visible{outline:2px solid var(--gold210)!important;outline-offset:2px}
+.social-body dialog.panel210{box-sizing:border-box;width:min(700px,95vw);max-height:91dvh;overflow:auto;margin:auto;padding:20px!important;background:#121212;color:#f7f7f7;border:1px solid var(--edge210);box-shadow:0 22px 80px #0009}
+.panel210 h2{font-size:20px;letter-spacing:-.04em;margin:0;flex:auto}
+.panel210 h3,.panel210 p{margin:14px 0;line-height:1.45}
+.panel210 p{font-size:13px;color:#c4c4c4;overflow-wrap:anywhere}
+.panel210 section{display:block;padding:0;margin:0}
+.panel210 label,.bar210,#bulkDlg label,.tools150{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.social-body .bar210{margin:10px 0 16px}
+.social-body .bar210 button{min-height:37px;white-space:normal}
+.social-body .bar210 :is(input,select){width:auto;max-width:100%;flex:auto}
+.social-body .panel210 label{margin:8px 0}
+.social-body :is(.panel210,#bulkDlg) input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--gold210)}
+.stats210,.grid210{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0}
+.stats210>div,.tile210,.day210{padding:13px;border-radius:13px;background:var(--surface210);border:1px solid var(--edge210);font-size:12px;color:#c7c7c7}
+.stats210 b,.day210 b{display:block;color:var(--gold210);margin-top:5px;font-size:15px}
+.grid210{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+.day210>*{display:block;margin-bottom:4px}
+#ds116 .hot210{background:#361e17;border-color:#944c39}
+.report210{width:100%;text-align:left;border-collapse:collapse}
+.report210 :is(td,th){padding:9px;border-bottom:1px solid var(--edge210)}
+.social-body .profile210{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.social-body .profile210 button{border-radius:5px;aspect-ratio:3/4;min-width:0;position:relative;overflow:hidden;padding:0;height:auto}
+.social-body .profile210 button img{width:100%;height:100%;border-radius:0;position:absolute;inset:0;object-fit:cover}
+.profile210 small{position:absolute;bottom:0;inset-inline:0;font-size:11px;padding:7px 2px;color:#fff;background:#000b}
+.mini210{width:37px;height:40px;border-radius:6px;object-fit:cover;flex:none}
+.calendar-event .mini210{width:26px;height:29px}
+.social-body .calendar-event:has(.mini210){height:auto;min-height:36px}
+.social-body .chosen210,#ds116 .cal-avatar.picked210{outline:3px solid var(--gold210)!important;outline-offset:-3px;filter:brightness(.8)}
+.items210{max-height:45dvh;overflow:auto}
+.items210 label{border-top:1px solid var(--edge210);padding:8px;cursor:pointer}
+.items210 span{flex:1;min-width:100px;font-size:12px}
+.social-body .dot.confirmar{color:#ff9736}.social-body .dot.cancelada{color:#ff6969}.social-body .dot.rascunho{color:#aaa}
+.social-body #slides210{flex-wrap:wrap}
+#ds116 #send210[hidden]{display:none!important}
+#ds116 #send210 input{width:140px;color-scheme:dark}
+#ds116 .tools150{flex-wrap:wrap!important}
+#ds116 :is(.kb-empty,.empty123):before,.social-body .empty.big:before{content:"";display:block;width:38px;height:28px;margin:8px auto 14px;border:1.5px solid #e8ae4799;border-radius:7px;box-shadow:4px 4px 0 #231c10,5px 5px 0 #e8ae4755;background:linear-gradient(#edb44899,#edb44899) 6px 8px/22px 2px no-repeat,linear-gradient(#edb44855,#edb44855) 6px 15px/14px 2px no-repeat}
+@media(max-width:600px){.social-body dialog.panel210{padding:13px!important}.social-body .panel210 h2{font-size:17px}.social-body .bar210{gap:6px}.social-body .bar210 button{font-size:12px}.social-body .panel210 .bar210 select{min-width:100px}.stats210{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-still]) #ds116 :is(.modal-bg,dialog,.tools150) button:hover .ti,.social-body .bar210 button:hover i{animation:tap210 .36s var(--ease210)}
+html:not([data-still]) #ds116 .section.active :is(.sec-hdr,.cal-nav){background-size:180% 100%!important;animation:enter210 .55s var(--ease210)}
+}
+@keyframes tap210{50%{scale:1.17;rotate:-8deg}}
+@keyframes enter210{from{background-position:100% 0}to{background-position:0 0}}

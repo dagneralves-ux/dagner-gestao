@@ -33,6 +33,7 @@ function work(today,counts){
  const tip=(month?fmt(first)+' a ':'')+fmt(end)+(future?' · Próximo dia':' · '+n+' entrega(s)');
  return '<button class="'+(current?'now123':'')+'" data-act="day" data-date="'+first+'" style="--h:'+Math.round(n/max*100)+'%;--i:'+i+'" title="'+tip+'" aria-label="'+tip+'"><b>'+(future?'–':n)+'</b><span><i></i></span><small>'+label+'</small></button>';
  }).join('')+'</div>';
+ window.DS202?.chart($('work123'),total);
 }
 function cash(m,mk){
  const el=$('cash123');
@@ -58,6 +59,7 @@ function care(m,today){
  (rows.map(({c,late,debt})=>'<button data-act="client" data-id="'+safe(c.id)+'" title="Abrir ficha de '+safe(c.empresa)+'"><b>'+safe(c.empresa)+'</b><span>'+(late?late+' '+(late===1?'atraso':'atrasos'):'')+(late&&debt?' + ':'')+(debt?'cobrança':'')+'</span>'+icon('chevron-right')+'</button>').join('')||(!warning?'<div class="empty123">'+icon('circle-check')+' Nenhum atraso neste filtro</div>':''))+'</div>';
 }
 function draw(){
+ if(/aprovar=/.test(location.hash)||document.documentElement.hasAttribute('data-aprovar'))return;
  const today=todayDs(),mk=today.slice(0,7);
  if(lastSession!==_appUserId){lastSession=_appUserId;filter='all';month=false;}
  let m=null;

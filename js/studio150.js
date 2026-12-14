@@ -25,7 +25,7 @@ const dlg=document.createElement('dialog');dlg.id='lab150';dlg.setAttribute('ari
 dlg.onkeydown=e=>e.stopPropagation();
 const btn=(a,t,v='',cl='')=>`<button type="button" data-do150="${a}" data-v="${esc(String(v))}" class="${cl}">${t}</button>`;
 function show(title,html){
- dlg.innerHTML=`<div class="top150"><div><small>DAGNER GESTÃO　 /　 V160</small><h2 id="title150">${esc(title)}</h2></div>${btn('close','Fechar ×')}</div><div class="body150">${html}</div><div id="msg150" role="status"></div>`;
+ dlg.innerHTML=`<div class="top150"><div><small>DAGNER GESTÃO　 /　 V211</small><h2 id="title150">${esc(title)}</h2></div>${btn('close','Fechar ×')}</div><div class="body150">${html}</div><div id="msg150" role="status"></div>`;
  if(!dlg.open)dlg.showModal();
 }
 const msg=t=>{$('msg150').textContent=t};
@@ -33,21 +33,28 @@ function addDay(s){
  edate=s;
  show('Adicionar publicação',`<p>${dLabel(s)}</p><label>Cliente<select id="extraClient150">${clientes.filter(c=>c.status==='ativo'&&!isDone(s,c.id)).map(c=>`<option value="${esc(String(c.id))}">${esc(c.empresa)}</option>`).join('')}</select></label><label>Quantidade adicional<input type="number" id="extraQty150" value="1" min="1" max="999"></label>${btn('extra','Adicionar','','gold150')}`);
 }
+const types210=['Feed','Story','Reels','Carrossel'];
+function split210(s,id,n){const labels=get().deliveryFormats210?.[taskKey(s,id)]||[];return Array.from({length:n},(_,i)=>types210.includes(labels[i])?labels[i]:'Feed')}
 function edit(s,id,to){
  edate=s;who=id;const c=client(id),n=count(c,s),done=isDone(s,id);
  show(c.empresa,`<p>${dLabel(s)} · ${done?'Entregue':'Pendente'}</p><section><h3>Artes nesta data</h3>
  <p>A marcação de entrega conclui juntas as artes desse cliente no dia.</p>
- <label>Quantidade<input type="number" min="${done?1:0}" max="999" id="qty150" value="${n}"></label>${btn('qty','Salvar quantidade','','gold150') }</section>
+ <label>Quantidade<input type="number" min="${done?1:0}" max="999" id="qty150" value="${n}"></label><div id="formats210"></div>${btn('qty','Salvar quantidade e formatos','','gold150')}</section>
  ${done?'':`<section><h3>Reagendar publicação</h3><p>Apenas esta ocorrência muda. Se o destino já tiver artes pendentes, as quantidades serão somadas.</p><div class="row150"><label>Destino<input id="to150" type="date" value="${to||shift(s,1)}"></label><label>Artes a mover<input id="move150" type="number" min="1" max="${n}" value="1"></label></div>${btn('move','Confirmar reagendamento','','gold150')}</section>`}`);
+ const draw=()=>{const n=Math.min(999,Math.max(0,+$('qty150').value||0)),old=[...$('formats210').children].map(x=>x.value);$('formats210').innerHTML=split210(s,id,n).map((fmt,i)=>`<select aria-label="Formato da arte ${i+1}">${types210.map(t=>`<option ${(old[i]||fmt)===t?'selected':''}>${t}</option>`).join('')}</select>`).join('')};$('qty150').oninput=draw;draw()
 }
 function changes(moves){
- const entries={},read=(s,c)=>entries[taskKey(s,c.id)]??count(c,s);
+ const formats={...get().deliveryFormats210};const entries={},read=(s,c)=>entries[taskKey(s,c.id)]??count(c,s);
  for(const {id,from,to,n} of moves){
   const c=client(id);
   if(!c||!to||isBlockedDs(to)||from===to||isDone(from,id)||isDone(to,id)||!Number.isInteger(n)||n<=0||n>read(from,c)||read(to,c)+n>999)return msg('Confira data e quantidade. Escolha um destino sem entrega concluída deste cliente.');
+  const a=taskKey(from,id),b=taskKey(to,id),list=formats[a]?.slice()||split210(from,id,read(from,c));
+  while(list.length<read(from,c))list.push('Feed');
+  const dest=formats[b]?.slice()||split210(to,id,read(to,c));while(dest.length<read(to,c))dest.push('Feed');
+  formats[b]=dest.concat(list.splice(-n));formats[a]=list;
   entries[taskKey(from,id)]=read(from,c)-n;entries[taskKey(to,id)]=read(to,c)+n;
  }
- if(set(entries)){dlg.close();refresh();toast('Planejamento atualizado.','ok')}
+ if(set(entries)){save({deliveryFormats210:formats});dlg.close();refresh();toast('Planejamento atualizado.','ok')}
 }
 const grid=$('cal-days-grid');
 grid.addEventListener('dragstart',e=>{
@@ -62,18 +69,77 @@ function day(s){
  const cs=clientesNoDia(s),n=sum(cs,s),done=sum(cs.filter(c=>isDone(s,c.id)),s);
  return {s,cs,n,done};
 }
+const breaks210=()=>get().breaks210||[];
+const away210=s=>breaks210().some(a=>s>=a.from&&s<=a.to);
+function forecast210(){
+ const today=todayDs(),days=Array.from({length:30},(_,i)=>day(shift(today,i))),max=cap();
+ const daysHtml=days.map(d=>`<div class="day210 ${away210(d.s)||d.n>max?'hot210':''}"><b>${br(d.s)}</b><span>${d.n} artes</span><small>${away210(d.s)?'Pausa':d.n>max?'+'+(d.n-max)+' acima':'Livre '+(max-d.n)}</small></div>`).join('');
+ const monday=shift(today,-((date(today).getDay()+6)%7)),weekDays=Array.from({length:7},(_,i)=>shift(monday,i));
+ const rows=clientes.filter(c=>c.status==='ativo').map(c=>{
+ const contract=+c.qtdMidias||0,scheduled=weekDays.reduce((n,s)=>n+count(c,s),0),made=weekDays.reduce((n,s)=>n+(isDone(s,c.id)?actual(s,c.id):0),0);
+ return `<tr><td>${esc(c.empresa)}</td><td>${contract||'—'}</td><td>${made}</td><td>${contract?Math.max(0,contract-made):'—'}</td><td>${contract?Math.max(0,scheduled-contract):'—'}</td></tr>`
+ }).join('');
+ show('Próximos 30 dias',`<p>${days.filter(d=>d.n>max||away210(d.s)&&d.n).length} dias para revisar · Capacidade de ${max} artes por dia. Pausas evitam novos destinos nas sugestões e preservam entregas existentes.</p>
+ <div class="grid210">${daysHtml}</div><section><h3>Férias e feriados</h3><div class="row150"><label>De<input type="date" id="pauseFrom210" value="${today}"></label><label>Até<input id="pauseTo210" type="date" value="${today}"></label><label>Motivo<input id="why210" maxlength="60" placeholder="Férias ou feriado"></label>${btn('pause210','Adicionar pausa','','gold150')}</div>
+ ${breaks210().map(x=>`<p>${esc(x.title)} · ${esc(x.from)} a ${esc(x.to)} ${btn('unpause210','Remover',x.id)}</p>`).join('')}</section>
+ ${btn('week','Distribuir a semana','','gold150')} ${btn('advance210','Sugerir antecipações')}
+ <h3>Contrato semanal · ${br(monday)} a ${br(weekDays[6])}</h3><p>Extras comparam a quantidade prevista com as mídias semanais contratadas. Sem meta cadastrada, aparece um traço.</p><div style="overflow:auto"><table class="report210"><thead><tr><th>Cliente</th><th>Contrato</th><th>Feitas</th><th>Faltam</th><th>Extras previstos</th></tr></thead><tbody>${rows}</tbody></table></div>`)
+}
+function advance210(){
+ const days=Array.from({length:30},(_,i)=>day(shift(todayDs(),i))),loads=days.map(d=>d.n),limit=cap();plan=[];
+ for(let i=1;i<days.length;i++){
+ const from=days[i].s,need=away210(from)?0:limit;
+ for(const c of days[i].cs){
+ if(isDone(from,c.id))continue;
+ let n=count(c,from);
+ for(let j=i-1;j>=0&&n&&loads[i]>need;j--){
+ const to=days[j].s;if(away210(to)||isDone(to,c.id)||loads[j]>=limit)continue;
+ const qty=Math.min(n,loads[i]-need,limit-loads[j]);plan.push({from,to,n:qty,id:c.id});loads[i]-=qty;loads[j]+=qty;n-=qty;
+ }
+ }
+ }
+ show('Antecipações sugeridas',`<p>Somente pendências com destino livre antes do prazo, incluindo fins de semana fora das pausas. O contrato não muda.</p>${plan.map(x=>`<p>${esc(client(x.id).empresa)} · ${x.n} × ${br(x.from)} → ${br(x.to)}</p>`).join('')||'<p>Sem antecipações disponíveis.</p>'}${plan.length?btn('apply','Confirmar antecipações','','gold150'):''} ${btn('forecast210','Voltar')}`)
+}
+let selecting210=false;
+const picks210=new Map();
+function clearPicks210(){
+ picks210.clear();selecting210=false;
+ grid.querySelectorAll('.picked210').forEach(x=>x.classList.remove('picked210'));
+ $('pick210').textContent='Selecionar em lote';$('send210').hidden=true
+}
+function send210(to){
+ if(!to||!picks210.size||away210(to))return toast('Escolha um destino fora das pausas e uma ou mais entregas.','inf');
+ const arr=[...picks210.values()].filter(x=>x.from!==to);
+ if(!arr.length)return;
+ if(arr.some(x=>!client(x.id)||isDone(x.from,x.id)||isDone(to,x.id)||isBlockedDs(to)))return toast('Confira os dias concluídos e as datas.','err');
+ if(!confirm('Mover '+arr.length+' ocorrências para '+br(to)+'? Todas as artes pendentes de cada ocorrência serão movidas.'))return;
+ changes(arr.map(x=>({...x,n:count(client(x.id),x.from),to})));clearPicks210()
+}
+grid.addEventListener('click',e=>{
+ if(!selecting210)return;
+ const chip=e.target.closest('[data-pub150]'),cell=e.target.closest('[data-date]');if(!cell)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!chip){send210(cell.dataset.date);return}
+ const from=cell.dataset.date,id=chip.dataset.pub150,k=taskKey(from,id);
+ if(picks210.has(k))picks210.delete(k);else picks210.set(k,{id,from});
+ chip.classList.toggle('picked210',picks210.has(k));$('pick210').textContent='Cancelar · '+picks210.size+' selecionadas'
+},true);
+grid.addEventListener('drop',e=>{if(!selecting210||!drag)return;e.preventDefault();e.stopImmediatePropagation();const to=e.target.closest('[data-date]')?.dataset.date;if(!picks210.has(taskKey(drag.from,drag.id)))picks210.set(taskKey(drag.from,drag.id),drag);send210(to)},true);
+window.addEventListener('ds-session-end',clearPicks210);
+
+
 function week(s){
  start=s||iso(getWeekDates(typeof pcWeekOffset==='number'&&$('sec-producao').classList.contains('active')?pcWeekOffset:0)[0]);
  const days=Array.from({length:7},(_,i)=>day(shift(start,i))),loads=days.map(d=>d.n),limit=cap(),today=todayDs();plan=[];
  for(let i=0;i<7;i++){
-  const d=days[i];if(d.s<today||loads[i]<=limit)continue;
+  const d=days[i],target210=away210(d.s)?0:limit;if(d.s<today||loads[i]<=target210)continue;
   for(const c of d.cs){
    if(isDone(d.s,c.id))continue;
    let remaining=count(c,d.s);
-   while(remaining&&loads[i]>limit){
-    const j=days.map((x,j)=>j).filter(j=>days[j].s>=today&&j!==i&&loads[j]<limit&&!isDone(days[j].s,c.id)).sort((a,b)=>loads[a]-loads[b]||Math.abs(a-i)-Math.abs(b-i))[0];
+   while(remaining&&loads[i]>target210){
+    const j=days.map((x,j)=>j).filter(j=>days[j].s>=today&&!away210(days[j].s)&&j!==i&&loads[j]<limit&&!isDone(days[j].s,c.id)).sort((a,b)=>loads[a]-loads[b]||Math.abs(a-i)-Math.abs(b-i))[0];
     if(j===undefined)break;
-    const n=Math.min(remaining,loads[i]-limit,limit-loads[j]);plan.push({id:c.id,from:d.s,to:days[j].s,n});loads[i]-=n;loads[j]+=n;remaining-=n;
+    const n=Math.min(remaining,loads[i]-target210,limit-loads[j]);plan.push({id:c.id,from:d.s,to:days[j].s,n});loads[i]-=n;loads[j]+=n;remaining-=n;
    }
   }
  }
@@ -125,7 +191,7 @@ function gallery(id){
  const notes=(p.pins150||[]).filter(x=>same(x.cid,id));
  const changes=approvals.filter(x=>x.status==='ajustes').length;
  const input=(label,id,v)=>`<label>${label}<input id="${id}" value="${esc(v)}"></label>`;
- show(c.empresa,`<div class="row150">${btn('add','Adicionar versão','','gold150')}${btn('brief','Briefing')}${images.length>1?btn('compare','Comparar versões'):''}</div>
+ show(c.empresa,`<div class="row150">${btn('add','Adicionar versão','','gold150')}<button id="local202">Abrir arquivo local</button><input type="file" hidden style="display:none" id="file202" accept="image/png,image/jpeg,image/webp">${btn('brief','Briefing')}${images.length>1?btn('compare','Comparar versões'):''}</div>
  <p>${images.length} imagens · ${changes} pedidos de ajustes · ${notes.length} anotações</p>
  <div class="gallery150">${images.map((x,i)=>`<button data-do150="view" data-v="${i}"><img src="${url(x.url)}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(x.title)}</span></button>`).join('')}</div>
  ${images.length?'':'<p>Adicione uma versão com link direto HTTPS e marque a opção de carregar a imagem no Estúdio.</p>'}
@@ -135,17 +201,29 @@ function gallery(id){
  <section><h3>Briefing permanente</h3>${Object.entries(brief).map(([k,v])=>v?`<p><b>${esc(k)}</b> · ${esc(v)}</p>`:'').join('')||'<p>Preencha o briefing do cliente para consultar aqui.</p>'}</section>
  <section><h3>Histórico de aprovações</h3>${approvals.map(x=>`<p><b>${esc(x.name)}</b> · ${esc(x.status)} · ${esc(String(x.reply||x.at||'').slice(0,10))}<br>${esc(x.comment||x.caption||'')}</p>`).join('')||'<p>Sem aprovações registradas.</p>'}</section>`);
 }
+dlg.addEventListener('click',e=>{if(e.target.id==='local202')$('file202').click()});
+dlg.addEventListener('change',e=>{if(e.target.id!=='file202')return;const file=e.target.files[0];e.target.value='';if(!file)return;if(file.size>15728640)return msg('Use uma imagem de até 15 MB.');const reader=new FileReader();reader.onload=()=>window.DS202.review(reader.result);reader.readAsDataURL(file)});
 function view(pair){
  pin=null;
  const notes=(get().pins150||[]).filter(x=>same(x.cid,cid)&&x.url===images[A].url);
+ const feedback=[];
+ for(const a of [...(get().versions||[]),...(window.apr150?.()||[])].filter(a=>same(a.cid,cid))){
+  for(const m of String(a.comment||'').matchAll(/\[Arte (\d+) · (\d{1,3})%, (\d{1,3})%\] ([^\n]+)/g)){
+   if(a.urls?.[+m[1]-1]!==images[A].url||+m[2]>100||+m[3]>100||feedback.includes(m[0]))continue;
+   feedback.push(m[0]);notes.push({x:+m[2],y:+m[3],text:'Cliente · '+m[4]})
+  }
+ }
  const panel=(n,key)=>`<div><select id="${key}">${images.map((x,i)=>`<option value="${i}" ${n===i?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
  <div class="canvas150"><img alt="${esc(images[n].title)}" src="${url(images[n].url)}" referrerpolicy="no-referrer">${key==='a150'?notes.map((x,i)=>`<b style="left:${Number(x.x)}%;top:${Number(x.y)}%">${i+1}</b>`).join(''):''}</div></div>`;
  show(pair?'Comparar versões':'Revisar arte',`${btn('gallery','← Galeria',cid)} ${images.length>1?btn('compare','Comparar'):''}
+ <button id="review202" class="gold150">Marcar e exportar</button> ${pair?'<button id="split202">Divisor A / B</button>':''}
  <div class="compare150">${panel(A,'a150')}${pair?panel(B,'b150'):''}</div>
  <p>Toque em um ponto da primeira imagem para anotar uma alteração.</p><div class="row150"><input id="pin150" aria-label="Comentário" placeholder="Descreva o ajuste">${btn('pin','Anotar','','gold150')}</div>
- ${notes.map((x,i)=>`<p>${i+1}. ${esc(x.text)} ${btn('unpin','Remover',x.id)}</p>`).join('')}`);
+ ${notes.map((x,i)=>`<p>${i+1}. ${esc(x.text)} ${x.id?btn('unpin','Remover',x.id):''}</p>`).join('')}`);
  $('a150').onchange=e=>{A=+e.target.value;view(pair)};
  if(pair)$('b150').onchange=e=>{B=+e.target.value;view(true)};
+ $('review202').onclick=()=>window.DS202.review(images[A].url,'',null,notes);
+ if(pair)$('split202').onclick=()=>window.DS202.review(images[A].url,images[B].url);
  const canvas=q('.canvas150');
  canvas.onclick=e=>{const r=canvas.getBoundingClientRect();pin={x:100*(e.clientX-r.x)/r.width,y:100*(e.clientY-r.y)/r.height};canvas.querySelector('i')?.remove();const el=document.createElement('i');el.style.left=pin.x+'%';el.style.top=pin.y+'%';canvas.append(el);$('pin150').focus()};
 }
@@ -169,9 +247,17 @@ function action(a,v){
  case 'week':return week();
  case 'back':case 'next':return week(shift(start,a==='back'?-7:7));
  case 'cap':if(!+$('cap150').value||!$('cap150').checkValidity())return msg('Informe uma capacidade de 1 a 999.');save({capacity:+val('cap150')});refresh();return week(start);
- case 'apply':return changes(plan);
+ case 'apply':if(confirm('Aplicar as alterações listadas?'))return changes(plan);return;
+ case 'pick210':if(selecting210)return clearPicks210();selecting210=true;$('pick210').textContent='Cancelar seleção';$('send210').hidden=false;return toast('Marque os avatares e arraste ou toque no dia de destino.','inf');
+ case 'send210':return send210(val('batchDay210'));
+ case 'forecast210':return forecast210();
+ case 'advance210':return advance210();
+ case 'pause210':{
+ const from=val('pauseFrom210'),to=val('pauseTo210');if(!from||!to||to<from)return msg('Confira o período.');
+ if(save({breaks210:[...breaks210(),{from,to,title:val('why210')||'Pausa',id:crypto.randomUUID()}]}))forecast210();return}
+ case 'unpause210':save({breaks210:breaks210().filter(x=>x.id!==v)});return forecast210();
  case 'move':return changes([{id:who,from:edate,to:val('to150'),n:+val('move150')}]);
- case 'qty':if(!val('qty150')||!$('qty150').checkValidity())return msg('Confira a quantidade.');if(set({[taskKey(edate,who)]:+val('qty150')})){dlg.close();refresh()}return;
+ case 'qty':if(!val('qty150')||!$('qty150').checkValidity())return msg('Confira a quantidade.');if(!save({deliveryFormats210:{...p.deliveryFormats210,[taskKey(edate,who)]:[...$('formats210').children].map(x=>x.value)}}))return;if(set({[taskKey(edate,who)]:+val('qty150')})){dlg.close();refresh()}return;
  case 'gallery':A=0;B=1;return gallery(v);
  case 'brief':dlg.close();$('pro140').close();return v61OpenBr(cid);
  case 'add':dlg.close();q('#pro140 #label140')?.focus();return;
@@ -189,5 +275,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do150]');i
 window.addEventListener('ds-session-end',()=>{dlg.close();drag=null;layout=null;pin=null;dlg.replaceChildren();focus='';$('focus150').textContent='Modo foco';records=null;images=[];plan=[]});
 window.addEventListener('ds-session122',arrange);window.addEventListener('ds-cloud160',e=>{if(e.detail.includes('pro'))arrange()});
 arrange();
-return {addDay,edit,count,sum,actual,cap,dashboard,focus:()=>focus,data,restore:(r,map)=>{const o={};for(const [k,n] of Object.entries(r)){const id=k.slice(11);o[k.slice(0,11)+(map[id]||id)]=n}set({...o,...data()})}};
+return {split210,addDay,edit,count,sum,actual,cap,dashboard,focus:()=>focus,data,restore:(r,map)=>{const o={};for(const [k,n] of Object.entries(r)){const id=k.slice(11);o[k.slice(0,11)+(map[id]||id)]=n}set({...o,...data()})}};
 })();

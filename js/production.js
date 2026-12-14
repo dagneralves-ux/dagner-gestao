@@ -259,6 +259,7 @@ function renderPorCliente(){
       </div>`;
     card.querySelectorAll('.pc-day-box[data-ds]').forEach(box=>{
       box.tabIndex=box===card.querySelector('.pc-day-box[data-ds]')?0:-1;
+      box.title='Formatos · '+S150.split210(box.dataset.ds,c.id,S150.count(c,box.dataset.ds)).join(', ');
       box.setAttribute('role','button');
       box.setAttribute('aria-pressed',String(box.classList.contains('pc-state-done')));
       box.setAttribute('aria-label',c.empresa+', '+dLabel(box.dataset.ds));
